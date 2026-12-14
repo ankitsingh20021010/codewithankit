@@ -1,0 +1,2155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Cloud Computing and IBM Cloud Study Notes - All 4 Units, DevOps, REST APIs, Watson, Docker and Kubernetes by CodeWithAnkit.">
+
+    <meta name="keywords" content="Cloud Computing, IBM Cloud, DevOps, REST API, Watson, Docker, Kubernetes, Study Notes">
+
+    <title>Cloud Computing Notes | CodeWithAnkit</title>
+
+    <!-- Shared Website CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =====================================
+           CLOUD COMPUTING NOTES PAGE
+           ===================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 145px;
+        }
+
+        body {
+            background: #f5f8ff;
+        }
+
+        .cloud-page {
+            display: block !important;
+            width: 100%;
+            padding: 35px 18px 70px;
+        }
+
+        .cloud-container {
+            display: block !important;
+            width: 100%;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        /* HERO */
+
+        .cloud-hero {
+            text-align: center;
+            padding: 45px 25px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #eaf2ff, #ffffff);
+            border: 1px solid #dbeafe;
+            border-radius: 20px;
+        }
+
+        .cloud-hero .hero-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 20px;
+            font-size: 32px;
+        }
+
+        .cloud-hero h1 {
+            color: #1d4ed8;
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .cloud-hero p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .cloud-label {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 7px 13px;
+            border-radius: 30px;
+            margin-bottom: 15px;
+        }
+
+        /* UNIT NAVIGATION */
+
+        .cloud-tabs {
+            position: sticky;
+            top: 70px;
+            z-index: 40;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+            margin-bottom: 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+        }
+
+        .cloud-tabs a {
+            text-decoration: none;
+            color: #475569;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .cloud-tabs a:hover,
+        .cloud-tabs a.active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        /* UNIT SECTIONS */
+
+        .cloud-unit {
+            display: block !important;
+            width: 100%;
+            margin-bottom: 35px;
+            padding: 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 17px;
+            box-shadow: 0 5px 22px rgba(15, 23, 42, 0.045);
+            scroll-margin-top: 145px;
+        }
+
+        .unit-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #eff6ff;
+        }
+
+        .unit-number {
+            min-width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2563eb;
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            border-radius: 14px;
+        }
+
+        .unit-heading h2 {
+            color: #1d4ed8;
+            font-size: 26px;
+            line-height: 1.35;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .unit-heading p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* TOPIC CARDS */
+
+        .cloud-topic {
+            display: block !important;
+            width: 100%;
+            margin: 20px 0;
+            padding: 22px;
+            background: #f8faff;
+            border: 1px solid #e5edfa;
+            border-radius: 12px;
+        }
+
+        .cloud-topic h3 {
+            color: #1e40af;
+            font-size: 21px;
+            line-height: 1.4;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .cloud-topic h4 {
+            color: #334155;
+            font-size: 17px;
+            font-weight: 750;
+            margin: 18px 0 8px;
+        }
+
+        .cloud-topic p {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.85;
+            margin: 8px 0;
+        }
+
+        .cloud-topic ul,
+        .cloud-topic ol {
+            padding-left: 23px;
+            margin: 10px 0;
+        }
+
+        .cloud-topic li {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 7px;
+        }
+
+        .cloud-topic strong {
+            color: #1e293b;
+        }
+
+        /* HIGHLIGHT */
+
+        .cloud-highlight {
+            padding: 15px 18px;
+            margin: 15px 0;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 7px;
+            color: #334155;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .cloud-note {
+            padding: 15px 18px;
+            margin: 15px 0;
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            border-radius: 7px;
+            color: #166534;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* TABLES */
+
+        .cloud-table-wrap {
+            display: block !important;
+            width: 100%;
+            overflow-x: auto;
+            margin: 17px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .cloud-table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        .cloud-table th {
+            background: #1e40af;
+            color: #ffffff;
+            padding: 13px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .cloud-table td {
+            padding: 13px;
+            color: #475569;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            line-height: 1.7;
+            vertical-align: top;
+        }
+
+        .cloud-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cloud-table tr:nth-child(even) {
+            background: #f8faff;
+        }
+
+        /* SMALL TOPIC GRID */
+
+        .cloud-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            margin: 15px 0;
+        }
+
+        .cloud-grid-item {
+            padding: 17px;
+            background: #ffffff;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+        }
+
+        .cloud-grid-item h4 {
+            margin: 0 0 8px;
+            color: #1d4ed8;
+            font-size: 16px;
+        }
+
+        .cloud-grid-item p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .cloud-end {
+            text-align: center;
+            padding: 30px 15px;
+            color: #64748b;
+        }
+
+        .cloud-end h3 {
+            color: #1d4ed8;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+
+            .cloud-page {
+                padding: 22px 12px 50px;
+            }
+
+            .cloud-hero {
+                padding: 35px 17px;
+            }
+
+            .cloud-unit {
+                padding: 19px;
+            }
+
+            .unit-heading h2 {
+                font-size: 21px;
+            }
+
+            .unit-number {
+                min-width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            .cloud-topic {
+                padding: 17px;
+            }
+
+            .cloud-topic h3 {
+                font-size: 19px;
+            }
+
+            .cloud-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cloud-tabs {
+                top: 60px;
+                gap: 4px;
+            }
+
+            .cloud-tabs a {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+
+        <div class="container nav-container">
+
+            <a href="../../index.html" class="brand">
+                <img src="../../assets/images/logo.jpg" alt="CodeWithAnkit Logo">
+                <span>CodeWith<span class="brand-highlight">Ankit</span></span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="nav-menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <nav class="nav-menu" id="nav-menu">
+
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../../about.html" class="nav-link">About</a>
+                <a href="../../projects.html" class="nav-link">Projects</a>
+                <a href="../../contact.html" class="nav-link">Contact</a>
+                <a href="../index.html" class="nav-link">All Notes</a>
+
+                <a href="https://youtube.com/@codewithankitbbd-lko"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="nav-youtube">
+                    YouTube
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN PAGE -->
+    <main class="cloud-page">
+
+        <div class="cloud-container">
+
+            <!-- HERO -->
+            <section class="cloud-hero">
+
+                <div class="hero-icon">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+
+                <span class="cloud-label">STUDY NOTES</span>
+
+                <h1>Cloud Computing</h1>
+
+                <p>
+                    Complete syllabus-based study notes covering Cloud Computing,
+                    IBM Cloud, DevOps, REST APIs, Watson Services, Docker
+                    and Kubernetes.
+                </p>
+
+            </section>
+
+
+            <!-- UNIT NAVIGATION -->
+            <nav class="cloud-tabs" aria-label="Cloud Computing Units">
+
+                <a href="#unit1" class="active">Unit 1</a>
+                <a href="#unit2">Unit 2</a>
+                <a href="#unit3">Unit 3</a>
+                <a href="#unit4">Unit 4</a>
+
+            </nav>
+
+
+            <!-- =================================
+                 UNIT 1
+            ================================== -->
+
+            <section class="cloud-unit" id="unit1">
+
+                <div class="unit-heading">
+
+                    <div class="unit-number">01</div>
+
+                    <div>
+                        <h2>Introduction to Cloud Computing</h2>
+                        <p>Cloud Computing and IBM Cloud</p>
+                    </div>
+
+                </div>
+
+
+                <!-- 1.1 CLOUD INTRODUCTION -->
+                <article class="cloud-topic">
+
+                    <h3>1. Introduction to Cloud Computing</h3>
+
+                    <p>
+                        Cloud Computing is the delivery of computing services
+                        such as servers, storage, databases, networking,
+                        software and applications over the Internet.
+                    </p>
+
+                    <div class="cloud-highlight">
+                        <strong>Definition:</strong>
+                        Cloud Computing is a technology that allows users
+                        to access computing resources over the Internet
+                        without owning or maintaining physical infrastructure.
+                    </div>
+
+                    <h4>Characteristics of Cloud Computing</h4>
+
+                    <ol>
+                        <li>
+                            <strong>On-Demand Self-Service:</strong>
+                            Users can access computing resources whenever
+                            required without direct human interaction.
+                        </li>
+
+                        <li>
+                            <strong>Broad Network Access:</strong>
+                            Cloud services are accessible through the
+                            Internet using computers, mobiles and tablets.
+                        </li>
+
+                        <li>
+                            <strong>Resource Pooling:</strong>
+                            Computing resources are shared among multiple
+                            users.
+                        </li>
+
+                        <li>
+                            <strong>Rapid Elasticity:</strong>
+                            Resources can be increased or decreased
+                            according to demand.
+                        </li>
+
+                        <li>
+                            <strong>Measured Service:</strong>
+                            Cloud usage is monitored and users generally
+                            pay according to consumption.
+                        </li>
+                    </ol>
+
+                </article>
+
+
+                <!-- 1.2 BENEFITS -->
+                <article class="cloud-topic">
+
+                    <h3>2. Benefits of Cloud Computing</h3>
+
+                    <ul>
+                        <li>
+                            <strong>Cost Saving:</strong>
+                            Reduces the need to purchase expensive hardware.
+                        </li>
+
+                        <li>
+                            <strong>Scalability:</strong>
+                            Resources can be increased or decreased easily.
+                        </li>
+
+                        <li>
+                            <strong>Accessibility:</strong>
+                            Services can be accessed from different locations.
+                        </li>
+
+                        <li>
+                            <strong>Reliability:</strong>
+                            Cloud providers offer backup and recovery facilities.
+                        </li>
+
+                        <li>
+                            <strong>Flexibility:</strong>
+                            Users can select resources according to their needs.
+                        </li>
+
+                        <li>
+                            <strong>Maintenance:</strong>
+                            Cloud providers manage much of the infrastructure.
+                        </li>
+                    </ul>
+
+                </article>
+
+
+                <!-- 1.3 GROWTH FACTORS -->
+                <article class="cloud-topic">
+
+                    <h3>3. Factors Contributing to Cloud Growth</h3>
+
+                    <ul>
+                        <li>Growth of high-speed Internet connectivity.</li>
+                        <li>Increasing demand for online applications.</li>
+                        <li>Availability of virtualization technology.</li>
+                        <li>Demand for scalable computing resources.</li>
+                        <li>Reduction in infrastructure and maintenance costs.</li>
+                        <li>Growth of mobile computing and digital businesses.</li>
+                        <li>Increasing use of Artificial Intelligence and Big Data.</li>
+                    </ul>
+
+                </article>
+
+
+                <!-- 1.4 SERVICE MODELS -->
+                <article class="cloud-topic">
+
+                    <h3>4. Cloud Service Models</h3>
+
+                    <p>
+                        Cloud service models describe the different levels
+                        of computing services provided through the cloud.
+                    </p>
+
+                    <div class="cloud-table-wrap">
+
+                        <table class="cloud-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Full Form</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td><strong>IaaS</strong></td>
+                                    <td>Infrastructure as a Service</td>
+                                    <td>
+                                        Provides virtual machines, storage,
+                                        networking and computing infrastructure.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>PaaS</strong></td>
+                                    <td>Platform as a Service</td>
+                                    <td>
+                                        Provides a platform and development
+                                        environment to build and deploy applications.
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>SaaS</strong></td>
+                                    <td>Software as a Service</td>
+                                    <td>
+                                        Provides ready-to-use software
+                                        applications over the Internet.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <h4>Examples</h4>
+
+                    <ul>
+                        <li><strong>IaaS:</strong> Virtual servers and cloud storage.</li>
+                        <li><strong>PaaS:</strong> Application development platforms.</li>
+                        <li><strong>SaaS:</strong> Gmail, Google Docs and Microsoft 365.</li>
+                    </ul>
+
+                </article>
+
+
+                <!-- 1.5 DEPLOYMENT -->
+                <article class="cloud-topic">
+
+                    <h3>5. Cloud Deployment Models</h3>
+
+                    <p>
+                        Cloud deployment models describe how cloud
+                        infrastructure is owned, managed and accessed.
+                    </p>
+
+                    <div class="cloud-grid">
+
+                        <div class="cloud-grid-item">
+                            <h4>Public Cloud</h4>
+                            <p>
+                                Cloud infrastructure is provided to multiple
+                                customers over the Internet by a cloud provider.
+                            </p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>Private Cloud</h4>
+                            <p>
+                                Cloud infrastructure is dedicated to a single
+                                organization and provides greater control.
+                            </p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>Hybrid Cloud</h4>
+                            <p>
+                                Combines public and private cloud environments
+                                to share data and applications.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 1.6 IBM CLOUD -->
+                <article class="cloud-topic">
+
+                    <h3>6. Introduction to IBM Cloud</h3>
+
+                    <p>
+                        IBM Cloud is a cloud computing platform provided by
+                        IBM. It offers infrastructure, platform, software,
+                        AI, database, security and application development
+                        services.
+                    </p>
+
+                    <div class="cloud-highlight">
+                        <strong>Definition:</strong>
+                        IBM Cloud is a collection of cloud computing services
+                        that helps organizations build, deploy, manage and
+                        run applications.
+                    </div>
+
+                    <h4>Evolution of IBM Cloud</h4>
+
+                    <ul>
+                        <li>
+                            IBM started offering cloud computing and
+                            infrastructure services to businesses.
+                        </li>
+
+                        <li>
+                            IBM developed cloud platforms and services
+                            for application development.
+                        </li>
+
+                        <li>
+                            IBM introduced Bluemix as a cloud platform
+                            for building applications.
+                        </li>
+
+                        <li>
+                            Bluemix was later integrated and presented
+                            under the IBM Cloud brand.
+                        </li>
+
+                        <li>
+                            IBM Cloud expanded its offerings with
+                            hybrid cloud, AI and container technologies.
+                        </li>
+                    </ul>
+
+                </article>
+
+
+                <!-- 1.7 IBM SERVICES -->
+                <article class="cloud-topic">
+
+                    <h3>7. Runtimes and Services Offered by IBM Cloud</h3>
+
+                    <h4>Runtimes</h4>
+
+                    <p>
+                        A runtime is an environment in which an application
+                        executes. IBM Cloud supports different application
+                        runtimes depending on the deployment platform.
+                    </p>
+
+                    <ul>
+                        <li>Node.js runtime</li>
+                        <li>Java runtime</li>
+                        <li>Python runtime</li>
+                        <li>Other supported language runtimes</li>
+                    </ul>
+
+                    <h4>IBM Cloud Services</h4>
+
+                    <ul>
+                        <li>Compute and virtual server services.</li>
+                        <li>Cloud storage services.</li>
+                        <li>Database services.</li>
+                        <li>AI and Watson services.</li>
+                        <li>Networking services.</li>
+                        <li>Container and Kubernetes services.</li>
+                    </ul>
+
+                </article>
+
+
+                <!-- 1.8 REGIONS AND ZONES -->
+                <article class="cloud-topic">
+
+                    <h3>8. IBM Cloud Regions, Zones and Multi-Availability Zones</h3>
+
+                    <p>
+                        IBM Cloud infrastructure is organized geographically
+                        to provide better availability and support users
+                        in different locations.
+                    </p>
+
+                    <h4>Region</h4>
+
+                    <p>
+                        A region is a geographical area where cloud data
+                        centers and services are located.
+                    </p>
+
+                    <h4>Zone</h4>
+
+                    <p>
+                        A zone is an isolated location within a region
+                        that contains cloud infrastructure resources.
+                    </p>
+
+                    <h4>Multi-Availability Zone</h4>
+
+                    <p>
+                        Multiple availability zones help distribute
+                        applications and resources to improve reliability
+                        and reduce the impact of a single-zone failure.
+                    </p>
+
+                </article>
+
+
+                <!-- 1.9 DASHBOARD -->
+                <article class="cloud-topic">
+
+                    <h3>9. IBM Cloud Dashboard, Catalog and Documentation</h3>
+
+                    <h4>IBM Cloud Dashboard</h4>
+
+                    <p>
+                        The IBM Cloud Dashboard is a web-based interface
+                        used to manage cloud resources, services,
+                        applications and account information.
+                    </p>
+
+                    <h4>IBM Cloud Catalog</h4>
+
+                    <p>
+                        The catalog provides a collection of available
+                        IBM Cloud services, software and tools.
+                        Users can select services according to their needs.
+                    </p>
+
+                    <h4>Documentation</h4>
+
+                    <p>
+                        IBM Cloud documentation provides instructions,
+                        tutorials, API references and technical information
+                        for using IBM Cloud services.
+                    </p>
+
+                </article>
+
+
+                <!-- 1.10 STARTER KITS -->
+                <article class="cloud-topic">
+
+                    <h3>10. Starter Kits</h3>
+
+                    <p>
+                        Starter kits are ready-made project templates
+                        that help developers begin application development
+                        quickly.
+                    </p>
+
+                    <ul>
+                        <li>Provide predefined project structures.</li>
+                        <li>Reduce initial development time.</li>
+                        <li>Provide sample code and configurations.</li>
+                        <li>Help developers integrate cloud services.</li>
+                    </ul>
+
+                </article>
+
+
+                <!-- 1.11 ENVIRONMENT VARIABLES -->
+                <article class="cloud-topic">
+
+                    <h3>11. Environment Variables in IBM Cloud Services</h3>
+
+                    <p>
+                        Environment variables are named values used by
+                        applications to store configuration information
+                        outside the application source code.
+                    </p>
+
+                    <h4>Uses</h4>
+
+                    <ul>
+                        <li>Database connection information.</li>
+                        <li>Application configuration.</li>
+                        <li>Service credentials and configuration.</li>
+                        <li>Environment-specific settings.</li>
+                    </ul>
+
+                    <div class="cloud-highlight">
+                        Example: An application may use a variable named
+                        <strong>DATABASE_URL</strong> to identify its
+                        database connection.
+                    </div>
+
+                </article>
+
+
+                <!-- 1.12 FAAS -->
+                <article class="cloud-topic">
+
+                    <h3>12. Function as a Service (FaaS)</h3>
+
+                    <p>
+                        Function as a Service (FaaS) is a cloud computing
+                        model in which developers execute individual
+                        functions without managing the underlying servers.
+                    </p>
+
+                    <h4>Characteristics</h4>
+
+                    <ul>
+                        <li>Runs individual functions when triggered.</li>
+                        <li>Does not require manual server management.</li>
+                        <li>Can automatically scale according to demand.</li>
+                        <li>Often charges according to execution and usage.</li>
+                    </ul>
+
+                    <div class="cloud-note">
+                        FaaS is commonly associated with serverless computing.
+                        Serverless does not mean that servers do not exist;
+                        it means the cloud provider manages them.
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =================================
+                 UNIT 2
+            ================================== -->
+
+            <section class="cloud-unit" id="unit2">
+
+                <div class="unit-heading">
+
+                    <div class="unit-number">02</div>
+
+                    <div>
+                        <h2>Introduction to DevOps</h2>
+                        <p>IBM Cloud Continuous Delivery and Development Tools</p>
+                    </div>
+
+                </div>
+
+
+                <article class="cloud-topic">
+
+                    <h3>1. Introduction to DevOps</h3>
+
+                    <p>
+                        DevOps is a combination of Development and Operations.
+                        It is a set of practices that brings software
+                        development and IT operations teams together.
+                    </p>
+
+                    <div class="cloud-highlight">
+                        <strong>Definition:</strong>
+                        DevOps is a software development approach that
+                        improves collaboration between development and
+                        operations teams to deliver software faster
+                        and more reliably.
+                    </div>
+
+                    <h4>Objectives of DevOps</h4>
+
+                    <ul>
+                        <li>Improve collaboration between teams.</li>
+                        <li>Automate software development processes.</li>
+                        <li>Reduce software delivery time.</li>
+                        <li>Improve application quality.</li>
+                        <li>Support continuous integration and delivery.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>2. Illustration of DevOps</h3>
+
+                    <p>
+                        DevOps follows a continuous cycle in which
+                        software is planned, developed, built, tested,
+                        released, deployed, operated and monitored.
+                    </p>
+
+                    <div class="cloud-grid">
+
+                        <div class="cloud-grid-item">
+                            <h4>1. Plan</h4>
+                            <p>Define requirements and plan the project.</p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>2. Code</h4>
+                            <p>Develop application source code.</p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>3. Build</h4>
+                            <p>Convert source code into a build package.</p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>4. Test</h4>
+                            <p>Check application functionality and quality.</p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>5. Release</h4>
+                            <p>Prepare the application for deployment.</p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>6. Deploy</h4>
+                            <p>Make the application available to users.</p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>7. Operate</h4>
+                            <p>Run and manage the deployed application.</p>
+                        </div>
+
+                        <div class="cloud-grid-item">
+                            <h4>8. Monitor</h4>
+                            <p>Observe performance and identify issues.</p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>3. IBM Cloud Continuous Delivery</h3>
+
+                    <p>
+                        IBM Cloud Continuous Delivery provides tools
+                        and services to automate the software development
+                        and delivery process.
+                    </p>
+
+                    <h4>Capabilities</h4>
+
+                    <ul>
+                        <li>Source code management.</li>
+                        <li>Build automation.</li>
+                        <li>Automated testing.</li>
+                        <li>Continuous integration.</li>
+                        <li>Continuous delivery.</li>
+                        <li>Deployment automation.</li>
+                        <li>Issue tracking and project collaboration.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>4. Web-Based Integrated Development Environment (IDE)</h3>
+
+                    <p>
+                        An Integrated Development Environment (IDE) is a
+                        software application that provides tools to write,
+                        edit, build and debug programs.
+                    </p>
+
+                    <p>
+                        A web-based IDE works through a web browser and
+                        allows developers to work on projects without
+                        installing a complete development environment
+                        locally.
+                    </p>
+
+                    <h4>Features</h4>
+
+                    <ul>
+                        <li>Source code editor.</li>
+                        <li>Project and file management.</li>
+                        <li>Code editing and development tools.</li>
+                        <li>Integration with source code repositories.</li>
+                        <li>Build and deployment integration.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>5. Source Code Management</h3>
+
+                    <p>
+                        Source Code Management (SCM) is the process
+                        of tracking and managing changes made to
+                        application source code.
+                    </p>
+
+                    <h4>Benefits</h4>
+
+                    <ul>
+                        <li>Maintains different versions of source code.</li>
+                        <li>Supports collaboration among developers.</li>
+                        <li>Tracks changes made to files.</li>
+                        <li>Allows developers to restore previous versions.</li>
+                        <li>Supports branching and merging.</li>
+                    </ul>
+
+                    <div class="cloud-highlight">
+                        Git is a widely used distributed version control
+                        system for source code management.
+                    </div>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>6. Issue Tracking</h3>
+
+                    <p>
+                        Issue tracking is the process of recording,
+                        managing and monitoring software bugs,
+                        tasks and development problems.
+                    </p>
+
+                    <h4>Uses</h4>
+
+                    <ul>
+                        <li>Record software bugs.</li>
+                        <li>Assign tasks to team members.</li>
+                        <li>Track project progress.</li>
+                        <li>Monitor issue status.</li>
+                        <li>Improve team communication.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>7. Building and Deploying Applications Using DevOps Tools</h3>
+
+                    <p>
+                        DevOps tools help developers automate the process
+                        of building, testing and deploying applications.
+                    </p>
+
+                    <h4>Basic Process</h4>
+
+                    <ol>
+                        <li>Write and manage application source code.</li>
+                        <li>Store the code in a source code repository.</li>
+                        <li>Build the application using build tools.</li>
+                        <li>Run automated tests.</li>
+                        <li>Prepare the application for deployment.</li>
+                        <li>Deploy the application to a cloud environment.</li>
+                        <li>Monitor the deployed application.</li>
+                    </ol>
+
+                </article>
+
+            </section>
+
+
+            <!-- =================================
+                 UNIT 3
+            ================================== -->
+
+            <section class="cloud-unit" id="unit3">
+
+                <div class="unit-heading">
+
+                    <div class="unit-number">03</div>
+
+                    <div>
+                        <h2>REST Architecture and Watson APIs</h2>
+                        <p>REST, JSON, IBM Watson, Cloudant and NoSQL</p>
+                    </div>
+
+                </div>
+
+
+                <article class="cloud-topic">
+
+                    <h3>1. Introduction to REST</h3>
+
+                    <p>
+                        REST stands for Representational State Transfer.
+                        It is an architectural style used to design
+                        network-based applications and web services.
+                    </p>
+
+                    <div class="cloud-highlight">
+                        <strong>Definition:</strong>
+                        REST is an architectural style that allows
+                        applications to communicate with each other
+                        through standard HTTP methods.
+                    </div>
+
+                    <h4>Common HTTP Methods</h4>
+
+                    <div class="cloud-table-wrap">
+
+                        <table class="cloud-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td><strong>GET</strong></td>
+                                    <td>Retrieve data from a server.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>POST</strong></td>
+                                    <td>Send data to create a resource.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>PUT</strong></td>
+                                    <td>Replace or update a resource.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>PATCH</strong></td>
+                                    <td>Partially update a resource.</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>DELETE</strong></td>
+                                    <td>Delete a resource.</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>2. Architecture of REST</h3>
+
+                    <p>
+                        REST architecture follows a client-server model.
+                        The client sends an HTTP request to a server.
+                        The server processes the request and sends
+                        a response.
+                    </p>
+
+                    <h4>Main Components</h4>
+
+                    <ul>
+                        <li>
+                            <strong>Client:</strong>
+                            The application or user that sends requests.
+                        </li>
+
+                        <li>
+                            <strong>Server:</strong>
+                            The system that receives and processes requests.
+                        </li>
+
+                        <li>
+                            <strong>Resource:</strong>
+                            The data or object accessed through an API.
+                        </li>
+
+                        <li>
+                            <strong>URI:</strong>
+                            A Uniform Resource Identifier used to identify
+                            a resource.
+                        </li>
+
+                        <li>
+                            <strong>HTTP Request:</strong>
+                            A message sent by the client to the server.
+                        </li>
+
+                        <li>
+                            <strong>HTTP Response:</strong>
+                            The result returned by the server.
+                        </li>
+                    </ul>
+
+                    <div class="cloud-highlight">
+                        Client → HTTP Request → REST API Server
+                        → HTTP Response → Client
+                    </div>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>3. REST Architectural Constraints</h3>
+
+                    <ul>
+                        <li>
+                            <strong>Client-Server:</strong>
+                            Separates the user interface from data storage.
+                        </li>
+
+                        <li>
+                            <strong>Stateless:</strong>
+                            Each request contains the information needed
+                            to process that request.
+                        </li>
+
+                        <li>
+                            <strong>Cacheable:</strong>
+                            Responses can be stored and reused when allowed.
+                        </li>
+
+                        <li>
+                            <strong>Uniform Interface:</strong>
+                            Provides a consistent way to interact with resources.
+                        </li>
+
+                        <li>
+                            <strong>Layered System:</strong>
+                            Allows communication through multiple layers.
+                        </li>
+
+                        <li>
+                            <strong>Code on Demand:</strong>
+                            An optional constraint that allows executable
+                            code to be sent to clients.
+                        </li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>4. Representation Format of Data in REST</h3>
+
+                    <p>
+                        REST APIs can transfer resource representations
+                        in different formats. The format depends on
+                        the API and its supported content types.
+                    </p>
+
+                    <h4>Common Formats</h4>
+
+                    <ul>
+                        <li>JSON (JavaScript Object Notation)</li>
+                        <li>XML (Extensible Markup Language)</li>
+                        <li>Plain Text</li>
+                        <li>Other supported media types</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>5. Introduction to JSON</h3>
+
+                    <p>
+                        JSON stands for JavaScript Object Notation.
+                        It is a lightweight data-interchange format
+                        used to exchange information between applications.
+                    </p>
+
+                    <h4>Example of JSON</h4>
+
+                    <pre style="background:#0f172a;color:#dbeafe;padding:18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.8;"><code>{
+  "name": "Ankit",
+  "course": "BCA",
+  "subject": "Cloud Computing",
+  "semester": 5
+}</code></pre>
+
+                    <h4>Advantages of JSON</h4>
+
+                    <ul>
+                        <li>Lightweight and easy to read.</li>
+                        <li>Easy to understand and write.</li>
+                        <li>Supports objects and arrays.</li>
+                        <li>Language-independent data format.</li>
+                        <li>Easy to exchange data between client and server.</li>
+                        <li>Widely supported by web technologies.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>6. IBM Watson APIs</h3>
+
+                    <p>
+                        IBM Watson is IBM's portfolio of AI technologies
+                        and services. Watson APIs allow developers to
+                        integrate AI capabilities into their applications.
+                    </p>
+
+                    <h4>Examples of Watson Capabilities</h4>
+
+                    <ul>
+                        <li>
+                            <strong>Natural Language Processing:</strong>
+                            Helps applications understand human language.
+                        </li>
+
+                        <li>
+                            <strong>Speech Recognition:</strong>
+                            Converts spoken language into text.
+                        </li>
+
+                        <li>
+                            <strong>Text-to-Speech:</strong>
+                            Converts written text into spoken audio.
+                        </li>
+
+                        <li>
+                            <strong>Language Translation:</strong>
+                            Helps translate text between languages.
+                        </li>
+
+                        <li>
+                            <strong>Document Understanding:</strong>
+                            Extracts useful information from documents.
+                        </li>
+                    </ul>
+
+                    <div class="cloud-note">
+                        IBM Watson service names and availability may
+                        change over time. The above are examples of
+                        AI capabilities associated with Watson.
+                    </div>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>7. IBM Watson Services on IBM Cloud</h3>
+
+                    <p>
+                        IBM Cloud provides a platform for accessing
+                        and integrating supported IBM AI services
+                        into applications.
+                    </p>
+
+                    <h4>Uses</h4>
+
+                    <ul>
+                        <li>Build AI-powered applications.</li>
+                        <li>Process text and language data.</li>
+                        <li>Integrate AI APIs into web applications.</li>
+                        <li>Automate selected business processes.</li>
+                        <li>Develop intelligent application features.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>8. IBM Cloudant</h3>
+
+                    <p>
+                        IBM Cloudant is a distributed JSON document
+                        database service based on Apache CouchDB
+                        technology.
+                    </p>
+
+                    <h4>Characteristics</h4>
+
+                    <ul>
+                        <li>Stores data as JSON documents.</li>
+                        <li>Supports document-based data storage.</li>
+                        <li>Provides HTTP-based API access.</li>
+                        <li>Designed for distributed applications.</li>
+                        <li>Supports replication and synchronization features.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>9. NoSQL Databases</h3>
+
+                    <p>
+                        NoSQL stands for Not Only SQL. It refers to
+                        non-relational database systems designed to
+                        store and manage different types of data.
+                    </p>
+
+                    <h4>Types of NoSQL Databases</h4>
+
+                    <div class="cloud-table-wrap">
+
+                        <table class="cloud-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Document Database</td>
+                                    <td>Stores data as documents.</td>
+                                    <td>MongoDB</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Key-Value Database</td>
+                                    <td>Stores data as key-value pairs.</td>
+                                    <td>Redis</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Wide-Column Database</td>
+                                    <td>Stores data in column families.</td>
+                                    <td>Cassandra</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Graph Database</td>
+                                    <td>Stores entities and relationships.</td>
+                                    <td>Neo4j</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <h4>Advantages of NoSQL</h4>
+
+                    <ul>
+                        <li>Flexible data models.</li>
+                        <li>Can support large-scale applications.</li>
+                        <li>Useful for distributed data storage.</li>
+                        <li>Supports different types of data.</li>
+                    </ul>
+
+                </article>
+
+            </section>
+
+
+            <!-- =================================
+                 UNIT 4
+            ================================== -->
+
+            <section class="cloud-unit" id="unit4">
+
+                <div class="unit-heading">
+
+                    <div class="unit-number">04</div>
+
+                    <div>
+                        <h2>Application with IBM Cloud Services</h2>
+                        <p>Business Requirements, Containers, Docker and Kubernetes</p>
+                    </div>
+
+                </div>
+
+
+                <article class="cloud-topic">
+
+                    <h3>1. Understanding Business Problems and Goals</h3>
+
+                    <p>
+                        Before developing a cloud application,
+                        an organization must understand the business
+                        problem and define the goals of the application.
+                    </p>
+
+                    <h4>Business Problem</h4>
+
+                    <p>
+                        A business problem is a challenge or difficulty
+                        that an organization wants to solve through
+                        technology or a software application.
+                    </p>
+
+                    <h4>Business Goals</h4>
+
+                    <ul>
+                        <li>Improve business efficiency.</li>
+                        <li>Reduce operational costs.</li>
+                        <li>Improve customer experience.</li>
+                        <li>Automate manual processes.</li>
+                        <li>Increase productivity.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>2. Functional Requirements</h3>
+
+                    <p>
+                        Functional requirements describe what a system
+                        or application must do. They define the features
+                        and functions of an application.
+                    </p>
+
+                    <h4>Examples</h4>
+
+                    <ul>
+                        <li>User registration and login.</li>
+                        <li>Searching and displaying information.</li>
+                        <li>Adding, updating and deleting records.</li>
+                        <li>Generating reports.</li>
+                        <li>Processing user requests.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>3. Non-Functional Requirements</h3>
+
+                    <p>
+                        Non-functional requirements describe how well
+                        a system performs. They define quality attributes
+                        and operating conditions.
+                    </p>
+
+                    <h4>Examples</h4>
+
+                    <ul>
+                        <li><strong>Performance:</strong> Application response speed.</li>
+                        <li><strong>Security:</strong> Protection of user data.</li>
+                        <li><strong>Scalability:</strong> Ability to handle increased workload.</li>
+                        <li><strong>Reliability:</strong> Ability to work consistently.</li>
+                        <li><strong>Availability:</strong> Application accessibility.</li>
+                        <li><strong>Usability:</strong> Ease of using the application.</li>
+                    </ul>
+
+                    <div class="cloud-table-wrap">
+
+                        <table class="cloud-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Functional Requirement</th>
+                                    <th>Non-Functional Requirement</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>What the system does.</td>
+                                    <td>How well the system works.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Defines system features.</td>
+                                    <td>Defines system quality.</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Example: User login.</td>
+                                    <td>Example: Login response time.</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>4. Introduction to Containerization</h3>
+
+                    <p>
+                        Containerization is a technology that packages
+                        an application along with its libraries,
+                        dependencies and configuration files into
+                        a single portable unit called a container.
+                    </p>
+
+                    <div class="cloud-highlight">
+                        <strong>Definition:</strong>
+                        Containerization is the process of packaging
+                        software and its dependencies into containers
+                        so that applications can run consistently
+                        across different environments.
+                    </div>
+
+                    <h4>Benefits</h4>
+
+                    <ul>
+                        <li>Portability across environments.</li>
+                        <li>Consistent application execution.</li>
+                        <li>Efficient resource utilization.</li>
+                        <li>Faster application deployment.</li>
+                        <li>Isolation between applications.</li>
+                        <li>Easy scaling and management.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>5. Docker</h3>
+
+                    <p>
+                        Docker is a platform used to build, package
+                        and run applications inside containers.
+                    </p>
+
+                    <h4>Important Docker Components</h4>
+
+                    <ul>
+                        <li>
+                            <strong>Docker Image:</strong>
+                            A read-only template used to create containers.
+                        </li>
+
+                        <li>
+                            <strong>Docker Container:</strong>
+                            A running instance of a Docker image.
+                        </li>
+
+                        <li>
+                            <strong>Dockerfile:</strong>
+                            A text file containing instructions to build
+                            a Docker image.
+                        </li>
+
+                        <li>
+                            <strong>Docker Engine:</strong>
+                            The technology that builds and runs containers.
+                        </li>
+
+                        <li>
+                            <strong>Docker Registry:</strong>
+                            A storage location for Docker images.
+                        </li>
+                    </ul>
+
+                    <h4>Advantages of Docker</h4>
+
+                    <ul>
+                        <li>Portable application environments.</li>
+                        <li>Lightweight compared to traditional virtual machines.</li>
+                        <li>Fast application startup.</li>
+                        <li>Consistent development and production environments.</li>
+                        <li>Supports microservices-based applications.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>6. Docker Hub</h3>
+
+                    <p>
+                        Docker Hub is a cloud-based registry service
+                        used to store, share and distribute Docker images.
+                    </p>
+
+                    <h4>Features</h4>
+
+                    <ul>
+                        <li>Store Docker images in repositories.</li>
+                        <li>Share images with other developers.</li>
+                        <li>Download public Docker images.</li>
+                        <li>Manage image versions using tags.</li>
+                        <li>Connect repositories with development workflows.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>7. Container Orchestration</h3>
+
+                    <p>
+                        Container orchestration is the automated
+                        management of containerized applications.
+                        It helps deploy, scale, monitor and manage
+                        containers across multiple machines.
+                    </p>
+
+                    <h4>Why Container Orchestration?</h4>
+
+                    <ul>
+                        <li>Automated deployment of containers.</li>
+                        <li>Scaling application workloads.</li>
+                        <li>Service discovery and networking.</li>
+                        <li>Load balancing.</li>
+                        <li>Monitoring and recovery.</li>
+                        <li>Managing multiple containers.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>8. Kubernetes</h3>
+
+                    <p>
+                        Kubernetes is an open-source container
+                        orchestration platform used to deploy,
+                        scale and manage containerized applications.
+                    </p>
+
+                    <div class="cloud-highlight">
+                        <strong>Definition:</strong>
+                        Kubernetes automates the deployment,
+                        scaling and management of containerized
+                        applications.
+                    </div>
+
+                    <h4>Important Kubernetes Components</h4>
+
+                    <ul>
+                        <li>
+                            <strong>Cluster:</strong>
+                            A group of machines that run Kubernetes.
+                        </li>
+
+                        <li>
+                            <strong>Node:</strong>
+                            A machine that runs containerized workloads.
+                        </li>
+
+                        <li>
+                            <strong>Pod:</strong>
+                            The smallest deployable unit in Kubernetes.
+                            A pod can contain one or more containers.
+                        </li>
+
+                        <li>
+                            <strong>Deployment:</strong>
+                            Manages application pods and their desired state.
+                        </li>
+
+                        <li>
+                            <strong>Service:</strong>
+                            Provides a stable way to access a group of pods.
+                        </li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>9. Kubernetes Pods</h3>
+
+                    <p>
+                        A Pod is the smallest deployable unit in
+                        Kubernetes. It represents one or more
+                        containers that share networking and
+                        storage resources.
+                    </p>
+
+                    <h4>Characteristics</h4>
+
+                    <ul>
+                        <li>Can contain one or more containers.</li>
+                        <li>Containers in a pod share network resources.</li>
+                        <li>Can share storage volumes.</li>
+                        <li>Pods are created and managed by Kubernetes.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>10. Kubernetes Deployment</h3>
+
+                    <p>
+                        A Deployment is a Kubernetes resource that
+                        manages application pods and maintains
+                        the desired number of replicas.
+                    </p>
+
+                    <h4>Functions</h4>
+
+                    <ul>
+                        <li>Creates and manages pods.</li>
+                        <li>Maintains the desired replica count.</li>
+                        <li>Supports rolling updates.</li>
+                        <li>Allows rollback to previous versions.</li>
+                        <li>Helps scale applications.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>11. Kubernetes Service</h3>
+
+                    <p>
+                        A Kubernetes Service provides a stable
+                        network endpoint to access a group of pods.
+                        It helps applications communicate with
+                        other services.
+                    </p>
+
+                    <h4>Common Service Types</h4>
+
+                    <ul>
+                        <li>
+                            <strong>ClusterIP:</strong>
+                            Exposes a service inside the cluster.
+                        </li>
+
+                        <li>
+                            <strong>NodePort:</strong>
+                            Exposes a service through a port on each node.
+                        </li>
+
+                        <li>
+                            <strong>LoadBalancer:</strong>
+                            Exposes a service using an external
+                            load balancer when supported.
+                        </li>
+                    </ul>
+
+                </article>
+
+
+                <article class="cloud-topic">
+
+                    <h3>12. Building a Kubernetes Cluster Using IBM Cloud</h3>
+
+                    <p>
+                        A Kubernetes cluster is a group of nodes
+                        used to run and manage containerized applications.
+                        IBM Cloud provides managed Kubernetes
+                        capabilities through its cloud platform.
+                    </p>
+
+                    <h4>Basic Steps</h4>
+
+                    <ol>
+                        <li>Create or sign in to an IBM Cloud account.</li>
+                        <li>Open the Kubernetes service in the IBM Cloud catalog.</li>
+                        <li>Select the required cluster configuration.</li>
+                        <li>Configure the required infrastructure and networking.</li>
+                        <li>Create the Kubernetes cluster.</li>
+                        <li>Connect to the cluster using the supported tools.</li>
+                        <li>Deploy containerized applications.</li>
+                        <li>Monitor and manage the application.</li>
+                    </ol>
+
+                    <div class="cloud-note">
+                        IBM Cloud service names, cluster options and
+                        dashboard steps can change over time. Follow
+                        the current IBM Cloud documentation when
+                        performing an actual deployment.
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- END -->
+            <section class="cloud-end">
+
+                <h3>Keep Learning, Keep Building!</h3>
+
+                <p>
+                    Cloud Computing Notes — CodeWithAnkit
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="../../index.html" class="brand">
+
+                    <img src="../../assets/images/logo.jpg"
+                         alt="CodeWithAnkit Logo">
+
+                    <span>CodeWith<span class="brand-highlight">Ankit</span></span>
+
+                </a>
+
+                <p>
+                    Empowering students through technology and education.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="../../index.html">Home</a>
+                <a href="../../about.html">About</a>
+                <a href="../../projects.html">Projects</a>
+                <a href="../../contact.html">Contact</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Resources</h3>
+
+                <a href="../index.html">Study Notes</a>
+                <a href="../dbms/dbms.html">DBMS Notes</a>
+                <a href="index.html">Cloud Computing</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Connect</h3>
+
+                <a href="https://youtube.com/@codewithankitbbd-lko"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    YouTube
+                </a>
+
+                <a href="../../contact.html">Contact Me</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="current-year"></span>
+                CodeWithAnkit. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SHARED JAVASCRIPT -->
+    <script src="../../js/script.js"></script>
+
+    <script>
+        // Current year
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+
+
+        // Unit navigation active state
+        const unitLinks = document.querySelectorAll(".cloud-tabs a");
+
+        const units = document.querySelectorAll(".cloud-unit");
+
+        function updateActiveUnit() {
+
+            let currentUnit = "unit1";
+
+            units.forEach(unit => {
+
+                const position = unit.getBoundingClientRect().top;
+
+                if (position < 220) {
+                    currentUnit = unit.id;
+                }
+
+            });
+
+            unitLinks.forEach(link => {
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + currentUnit
+                );
+
+            });
+
+        }
+
+        window.addEventListener("scroll", updateActiveUnit);
+
+        updateActiveUnit();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Network Notes | CodeWithAnkit</title>
+<meta name="description" content="BCA DS and AI Computer Network notes covering all four modules, OSI model, TCP/IP, networking devices, protocols and layers.">
+
+<link rel="stylesheet" href="../../css/style.css">
+
+<style>
+.network-page{max-width:1150px;margin:auto;padding:40px 20px 70px}
+.network-hero{padding:38px;border-radius:18px;background:linear-gradient(135deg,#101d35,#155b78);color:white;margin-bottom:28px}
+.network-hero h1{font-size:clamp(28px,5vw,42px);margin:12px 0}
+.network-hero p{color:#d5e5f8;line-height:1.7}
+.course-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.course-meta span{background:#ffffff18;border:1px solid #ffffff30;border-radius:8px;padding:8px 12px;font-size:13px}
+.network-section{background:var(--card-bg,#fff);border:1px solid var(--border-color,#e5e7eb);border-radius:14px;padding:24px;margin:22px 0}
+.network-section h2{margin-top:0}
+.network-section p,.network-section li{line-height:1.8}
+.outcome-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.outcome-card{padding:16px;border:1px solid var(--border-color,#ddd);border-radius:10px}
+.outcome-card strong{color:#1684d6}
+.module{border:1px solid var(--border-color,#ddd);border-radius:14px;margin:18px 0;overflow:hidden}
+.module summary{cursor:pointer;padding:20px;font-weight:700;background:var(--card-bg,#f8fafc);display:flex;justify-content:space-between;gap:12px}
+.module summary:hover{background:var(--hover-bg,#eef5fc)}
+.module-content{padding:22px}
+.topic{padding:16px 0;border-bottom:1px solid var(--border-color,#e5e7eb)}
+.topic:last-child{border-bottom:0}
+.topic h3{margin:0 0 8px;font-size:18px}
+.topic p{line-height:1.8}
+.note-tag{display:inline-block;padding:5px 9px;border-radius:6px;background:#e8f3ff;color:#075a9e;font-size:12px;font-weight:700;margin-bottom:8px}
+.diagram{width:100%;max-width:760px;height:auto;display:block;margin:18px auto;border-radius:10px}
+.diagram-caption{text-align:center;font-size:13px;color:var(--text-secondary,#777)}
+.code-example{background:#111827;color:#e5e7eb;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.7}
+.module-tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.module-tools button{padding:9px 14px;border:1px solid var(--border-color,#ddd);border-radius:8px;cursor:pointer;background:var(--card-bg,white)}
+.network-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.network-table th,.network-table td{border:1px solid var(--border-color,#ddd);padding:10px;text-align:left}
+.network-table th{background:var(--hover-bg,#eef5fc)}
+@media(max-width:600px){.network-page{padding:22px 14px 50px}.network-hero{padding:24px 20px}.network-section{padding:18px}.module summary{padding:16px}.module-content{padding:16px}}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="nav-container">
+<a href="index.html" class="brand">Code<span class="brand-highlight">WithAnkit</span></a>
+<button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+<nav class="nav-menu" id="nav-menu">
+<a href="../../../codewithankitt/index.html" class="nav-link">Home</a>
+<a href="../../about.html" class="nav-link">About</a>
+<a href="../../projects.html" class="nav-link">Projects</a>
+<a href="../index.html" class="nav-link active">Study Notes</a>
+<a href="../../contact.html" class="nav-link">Contact</a>
+<a href="https://www.youtube.com/@codewithankitbbd-lko" class="nav-youtube" target="_blank">YouTube</a>
+</nav>
+</div>
+</header>
+
+<main class="network-page">
+
+<section class="network-hero">
+<span class="note-tag">BCA DS & AI • Year II • Semester III</span>
+<h1>Computer Network</h1>
+<p>
+Complete syllabus-based notes for understanding computer networks,
+communication systems, network architecture, OSI layers, protocols,
+routing, transport services and application-layer technologies.
+</p>
+<div class="course-meta">
+<span>Course Code: BCADSN23204</span>
+<span>Course Type: DSC</span>
+<span>Credits: 3</span>
+<span>L-T-P: 2-1-0</span>
+<span>Semester III</span>
+</div>
+</section>
+
+<section class="network-section">
+<h2>Course Objectives</h2>
+<p>
+To introduce the basic elements of communication systems and understand
+the channels, techniques and devices used to transmit data between distant
+locations. The course also introduces the functions of different layers
+of reference models, networking protocols and network components.
+</p>
+</section>
+
+<section class="network-section">
+<h2>Course Outcomes</h2>
+<div class="outcome-grid">
+<div class="outcome-card"><strong>CO1</strong><p>Describe and analyze hardware, software and components of a communication network.</p></div>
+<div class="outcome-card"><strong>CO2</strong><p>Explain network protocol models and devices, and select suitable protocols for network design.</p></div>
+<div class="outcome-card"><strong>CO3</strong><p>Understand network classification, data transfer, addressing, performance and data connections.</p></div>
+<div class="outcome-card"><strong>CO4</strong><p>Identify infrastructure components and understand network design, protocols, management and security.</p></div>
+</div>
+</section>
+
+<div class="module-tools">
+<button onclick="toggleModules(true)">Expand All Modules</button>
+<button onclick="toggleModules(false)">Collapse All Modules</button>
+</div>
+
+<!-- MODULE 1 -->
+<details class="module" open>
+<summary><span>Module 1 – Introduction to Computer Network</span><span>12 Hours • CO1</span></summary>
+<div class="module-content">
+
+<div class="topic">
+<h3>1. Definition of Computer Network</h3>
+<p>A computer network is a collection of two or more interconnected computers and devices that communicate and share data, resources and services.</p>
+<p><strong>Example:</strong> Computers connected through Wi-Fi in a college laboratory.</p>
+</div>
+
+<div class="topic">
+<h3>2. Goals of Computer Network</h3>
+<ul>
+<li><strong>Resource Sharing:</strong> Sharing printers, files and storage.</li>
+<li><strong>Communication:</strong> Sending messages and information.</li>
+<li><strong>Reliability:</strong> Availability of alternative resources.</li>
+<li><strong>Cost Reduction:</strong> Sharing expensive hardware and software.</li>
+<li><strong>Information Sharing:</strong> Accessing common databases and files.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>3. Applications of Computer Networks</h3>
+<p>Computer networks are used in online banking, education, e-commerce, video conferencing, cloud computing, social media and file sharing.</p>
+</div>
+
+<div class="topic">
+<h3>4. Types of Networks</h3>
+<table class="network-table">
+<tr><th>Network</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>PAN</td><td>Personal Area Network covers a very small area.</td><td>Bluetooth connection</td></tr>
+<tr><td>LAN</td><td>Local Area Network covers a room, building or campus.</td><td>College lab</td></tr>
+<tr><td>MAN</td><td>Metropolitan Area Network covers a city.</td><td>City-wide network</td></tr>
+<tr><td>WAN</td><td>Wide Area Network covers large geographical areas.</td><td>Internet</td></tr>
+</table>
+</div>
+
+<div class="topic">
+<h3>5. Network Topologies</h3>
+<p>Network topology is the physical or logical arrangement of computers and communication links in a network.</p>
+<img class="diagram" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZgXaRr_krPgMQWcWmdf17TlfmRPWrBk_L7_SxXgNaASkV31Nv3wLuUVU&s=10" alt="Computer network topologies diagram" loading="lazy">
+<p class="diagram-caption">Types of Computer Network Topologies</p>
+<ul>
+<li><strong>Bus:</strong> All devices connect to a common communication cable.</li>
+<li><strong>Star:</strong> All devices connect to a central hub or switch.</li>
+<li><strong>Ring:</strong> Devices are connected in a circular arrangement.</li>
+<li><strong>Mesh:</strong> Devices are connected through multiple links.</li>
+<li><strong>Tree:</strong> Devices are arranged in a hierarchical structure.</li>
+<li><strong>Hybrid:</strong> Combination of two or more topologies.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>6. Centralized, Distributed and Collaborative Networks</h3>
+<ul>
+<li><strong>Centralized:</strong> A central server manages data and services.</li>
+<li><strong>Distributed:</strong> Processing and resources are shared across multiple computers.</li>
+<li><strong>Collaborative:</strong> Multiple users or systems work together and share information.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>7. Data Communication System</h3>
+<p>A data communication system transfers information between two or more devices through a communication medium.</p>
+<p>Its basic components are sender, receiver, message, transmission medium and protocol.</p>
+</div>
+
+<div class="topic">
+<h3>8. Wired and Wireless Communication</h3>
+<ul>
+<li><strong>Wired:</strong> Data travels through physical cables such as twisted pair, coaxial and optical fibre.</li>
+<li><strong>Wireless:</strong> Data travels through electromagnetic waves such as Wi-Fi, Bluetooth and cellular networks.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>9. Internet, Intranet and Extranet</h3>
+<ul>
+<li><strong>Internet:</strong> A global network of interconnected networks accessible publicly.</li>
+<li><strong>Intranet:</strong> A private network used within an organization.</li>
+<li><strong>Extranet:</strong> A private network that provides selected access to external users such as partners or suppliers.</li>
+<li><strong>VPN:</strong> Virtual Private Network creates an encrypted connection over another network.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>10. Bandwidth and Band</h3>
+<p><strong>Bandwidth:</strong> The range of frequencies a communication channel can carry, measured in hertz (Hz). In digital networking, the term is also commonly used for data capacity, expressed in bits per second (bps).</p>
+<p><strong>Band:</strong> A range of frequencies used for transmitting signals.</p>
+</div>
+
+</div>
+</details>
+
+<!-- MODULE 2 -->
+<details class="module">
+<summary><span>Module 2 – Network Architecture and Physical Layer</span><span>12 Hours • CO2</span></summary>
+<div class="module-content">
+
+<div class="topic">
+<h3>1. Network Architecture</h3>
+<p>Network architecture defines the structure, components, protocols and communication methods used in a computer network.</p>
+</div>
+
+<div class="topic">
+<h3>2. Monolithic vs Layered Approach</h3>
+<ul>
+<li><strong>Monolithic Approach:</strong> All networking functions are handled as one large system.</li>
+<li><strong>Layered Approach:</strong> Network communication is divided into separate layers, each performing specific functions.</li>
+</ul>
+<p>The layered approach makes network design, troubleshooting and maintenance easier.</p>
+</div>
+
+<div class="topic">
+<h3>3. Design Issues of Layered Approach</h3>
+<p>Important design issues include addressing, error control, flow control, routing, security, data transmission and interface design.</p>
+</div>
+
+<div class="topic">
+<h3>4. Services, Interfaces, Standards and Protocols</h3>
+<ul>
+<li><strong>Service:</strong> Function provided by one layer to another.</li>
+<li><strong>Interface:</strong> Defines how adjacent layers communicate.</li>
+<li><strong>Protocol:</strong> Rules that control communication between network entities.</li>
+<li><strong>Standard:</strong> Agreed specifications that ensure compatibility.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>5. OSI Reference Model</h3>
+<p>The OSI (Open Systems Interconnection) model is a seven-layer reference model that explains how data moves between network devices.</p>
+<img class="diagram" src="https://www.manageengine.com/products/ad-manager/images/osi-model-explained-seven-layer-24.png" alt="Seven layers of the OSI reference model" loading="lazy">
+<p class="diagram-caption">OSI Seven Layer Reference Model</p>
+<table class="network-table">
+<tr><th>Layer</th><th>Name</th><th>Main Function</th></tr>
+<tr><td>7</td><td>Application</td><td>Provides network services to applications.</td></tr>
+<tr><td>6</td><td>Presentation</td><td>Data format, encryption and compression.</td></tr>
+<tr><td>5</td><td>Session</td><td>Manages communication sessions.</td></tr>
+<tr><td>4</td><td>Transport</td><td>End-to-end delivery and flow control.</td></tr>
+<tr><td>3</td><td>Network</td><td>Logical addressing and routing.</td></tr>
+<tr><td>2</td><td>Data Link</td><td>Framing and link-level error handling.</td></tr>
+<tr><td>1</td><td>Physical</td><td>Transmission of raw bits.</td></tr>
+</table>
+</div>
+
+<div class="topic">
+<h3>6. TCP/IP Reference Model</h3>
+<p>TCP/IP is the practical protocol architecture used for communication over the Internet.</p>
+<img class="diagram" src="https://miro.medium.com/1*a5HU1H1n3Qj1GAt3ytTnGQ.png" alt="TCP IP reference model diagram" loading="lazy">
+<p class="diagram-caption">TCP/IP Reference Model</p>
+<table class="network-table">
+<tr><th>Layer</th><th>Function</th><th>Examples</th></tr>
+<tr><td>Application</td><td>Provides services to applications.</td><td>HTTP, DNS, FTP, SMTP</td></tr>
+<tr><td>Transport</td><td>Process-to-process communication.</td><td>TCP, UDP</td></tr>
+<tr><td>Internet</td><td>Logical addressing and routing.</td><td>IP, ICMP</td></tr>
+<tr><td>Network Access</td><td>Local network access and transmission.</td><td>Ethernet, Wi-Fi</td></tr>
+</table>
+</div>
+
+<div class="topic">
+<h3>7. Multiplexing</h3>
+<p>Multiplexing is a technique that combines multiple signals or data streams and sends them through a shared communication channel.</p>
+<ul>
+<li><strong>FDM:</strong> Frequency Division Multiplexing divides channel bandwidth into frequency bands.</li>
+<li><strong>TDM:</strong> Time Division Multiplexing assigns different time slots to signals.</li>
+<li><strong>WDM:</strong> Wavelength Division Multiplexing sends multiple optical signals using different wavelengths of light.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>8. Switching Techniques</h3>
+<ul>
+<li><strong>Circuit Switching:</strong> Establishes a dedicated communication path.</li>
+<li><strong>Message Switching:</strong> Stores and forwards the complete message.</li>
+<li><strong>Packet Switching:</strong> Divides data into smaller packets for transmission.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>9. PSTN and ISDN</h3>
+<ul>
+<li><strong>PSTN:</strong> Public Switched Telephone Network, the traditional telephone network.</li>
+<li><strong>ISDN:</strong> Integrated Services Digital Network, designed to carry voice and data digitally.</li>
+<li><strong>Narrowband:</strong> Communication with relatively low bandwidth.</li>
+<li><strong>Broadband:</strong> High-capacity data communication.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>10. Subnet and Host-to-Host Communication</h3>
+<p><strong>Subnet:</strong> A logical subdivision of an IP network. Subnetting divides a large network into smaller networks.</p>
+<p><strong>Host-to-Host Communication:</strong> Data is delivered between devices connected through a network.</p>
+</div>
+
+<div class="topic">
+<h3>11. Intermediate Network Devices</h3>
+<table class="network-table">
+<tr><th>Device</th><th>Function</th></tr>
+<tr><td>Repeater</td><td>Regenerates or repeats signals to extend transmission distance.</td></tr>
+<tr><td>Hub</td><td>Connects devices and forwards incoming data to all ports.</td></tr>
+<tr><td>Switch</td><td>Forwards frames using MAC addresses.</td></tr>
+<tr><td>Router</td><td>Forwards packets between IP networks.</td></tr>
+<tr><td>Gateway</td><td>Connects networks using different protocols or architectures.</td></tr>
+<tr><td>Regenerator</td><td>Restores a degraded digital signal.</td></tr>
+</table>
+</div>
+
+<div class="topic">
+<h3>12. Physical Layer</h3>
+<p>The Physical Layer is the first layer of the OSI model. It is responsible for transmitting raw bits through a physical communication medium.</p>
+<p>It defines cables, connectors, signal levels, data rates and transmission methods.</p>
+</div>
+
+</div>
+</details>
+
+<!-- MODULE 3 -->
+<details class="module">
+<summary><span>Module 3 – Data Link Layer and Network Layer</span><span>11 Hours • CO3</span></summary>
+<div class="module-content">
+
+<div class="topic">
+<h3>1. Data Link Layer</h3>
+<p>The Data Link Layer is the second layer of the OSI model. It provides node-to-node data delivery over a physical link. Ye Physical layer ke upar aur Network layer ke neeche hoti hai. Iska kaam hai ek hi link par directly connected devices ke beech reliable delivery karna. Ye Network layer se packets leti hai, unhe frames mein convert karti hai, MAC address lagati hai, errors detect karti hai aur flow control karti hai. Isse Network layer ko physical link error-free dikhta hai.</p>
+</div>
+
+<div class="topic">
+<h3>2. Framing</h3>
+<p>Framing is the process of dividing a continuous stream of bits into manageable units called frames. Each frame contains control information and data. Physical layer sirf bits ka continuous stream bhejti hai, isliye Data Link Layer use chhote logical units (frames) mein todti hai. Har frame mein header (source/destination MAC address, control info), data (payload) aur trailer (CRC jaise error detection bits) hota hai. Framing se receiver ko pata chalta hai ki frame kahan shuru hua aur kahan khatam. Methods: character count, flag bytes with byte stuffing, aur bit stuffing.</p>
+</div>
+
+<div class="topic">
+<h3>3. Error Control</h3>
+<p>Error control detects or handles errors that may occur during data transmission. Noise ya interference se bits flip ho sakte hain, isliye errors ko detect karna aur unhe correct karna (retransmission ya correction codes se) zaroori hota hai.</p>
+<ul>
+<li><strong>CRC:</strong> Cyclic Redundancy Check detects transmission errors using polynomial-based calculations. Sender data ko ek predefined generator polynomial se divide karke remainder (CRC bits) data ke saath bhejta hai. Receiver wahi division karta hai; remainder non-zero aaye to error hai. Burst errors pakadne mein bahut effective hai.</li>
+<li><strong>Checksum:</strong> Uses calculated values to detect errors in transmitted data. Data ko equal-size segments mein baant kar unka sum nikala jata hai aur uska complement checksum ban jata hai. Receiver sab add karta hai; result sahi na aaye to error detect hota hai. Simple hai, par CRC se kam powerful.</li>
+<li><strong>Hamming Code:</strong> Adds redundant bits to detect and correct certain bit errors. Data bits ke beech positions 1, 2, 4, 8... (powers of 2) par redundant parity bits lagayi jati hain. Ye single-bit error ki exact position bata kar use correct bhi kar sakta hai.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>4. Flow Control</h3>
+<p>Flow control regulates the speed of data transmission so that a sender does not overwhelm a receiver. Agar sender receiver se tez ho to receiver ka buffer overflow ho jayega aur frames lost honge. Isme receiver sender ko feedback deta hai (acknowledgement ya window size se). Do main techniques hain: Stop-and-Wait aur Sliding Window.</p>
+</div>
+
+<div class="topic">
+<h3>5. LLC and MAC Sub-Layers</h3>
+<p>Data Link Layer ko do sublayers mein baanta gaya hai: upar LLC aur neeche MAC.</p>
+<ul>
+<li><strong>LLC:</strong> Logical Link Control provides an interface to the network layer and supports link control functions. Ye upper sublayer hai (IEEE 802.2), jo alag-alag network protocols ko multiplex karti hai aur flow control tatha error control provide karti hai.</li>
+<li><strong>MAC:</strong> Media Access Control manages access to the shared transmission medium and uses hardware addressing. Jab kai devices ek shared medium use karte hain, to ye decide karti hai ki kaun kab transmit karega (CSMA/CD, CSMA/CA). Ye 48-bit hardware (MAC) address use karti hai jo NIC mein fixed hota hai.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>6. Stop-and-Wait Protocol</h3>
+<p>In Stop-and-Wait, the sender transmits one frame and waits for an acknowledgement before sending the next frame. Ye sabse simple flow control protocol hai. ACK milne par hi agla frame jata hai. Agar frame ya ACK lost ho jaye to timer expire hone par sender frame dobara bhejta hai. Isme error control aasan hai, par efficiency kam hoti hai kyunki channel zyada time idle rehta hai, khaaskar long-delay links par.</p>
+</div>
+
+<div class="topic">
+<h3>7. Sliding Window Protocol</h3>
+<p>Sliding Window allows multiple frames to be transmitted before receiving acknowledgements, improving communication efficiency. Isme sender ACK ka wait kiye bina ek saath kai frames bhej sakta hai, jitni window size allowed hai. Frames ko sequence numbers diye jate hain. ACK aane par window aage "slide" hoti hai aur naye frames bhejne ki permission milti hai. Isse channel ka utilization Stop-and-Wait se kaafi behtar hota hai. Iske do variants hain: Go-Back-N aur Selective Repeat.</p>
+</div>
+
+<div class="topic">
+<h3>8. Go-Back-N Protocol</h3>
+<p>Go-Back-N is a sliding window protocol. If a frame is lost or damaged, the sender retransmits that frame and the following frames in the current window. Isme sender window size N tak frames bhej sakta hai, par receiver window size 1 hoti hai (sirf in-order frames accept karta hai). Koi frame lost ya damaged ho to receiver aage ke saare frames discard kar deta hai, aur sender timeout ke baad us frame se lekar current window ke saare frames dobara bhejta hai. Implementation simple hai, par bandwidth waste hoti hai.</p>
+</div>
+
+<div class="topic">
+<h3>9. LAN Protocols and IEEE Standards</h3>
+<p>IEEE defines standards for local area networking. IEEE ka 802 project LAN/MAN ke liye standards define karta hai taaki alag vendors ke devices ek saath kaam kar sakein.</p>
+<ul>
+<li><strong>IEEE 802.3:</strong> Ethernet. Wired LAN standard hai, jo CSMA/CD use karta hai (original shared medium mein).</li>
+<li><strong>IEEE 802.11:</strong> Wireless LAN (Wi-Fi). Ye CSMA/CA use karta hai.</li>
+<li><strong>IEEE 802.1:</strong> LAN bridging and network management standards. Isme LAN architecture, bridging (jaise Spanning Tree Protocol) aur VLAN shamil hain.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>10. Network Layer</h3>
+<p>The Network Layer is the third OSI layer. It provides logical addressing, routing and packet forwarding between different networks. Ye source se destination tak end-to-end packet delivery ke liye zimmedar hai, chahe dono alag networks mein hon. Iska data unit packet hota hai, aur router is layer ka main device hai. Fragmentation aur congestion control bhi isi layer ke kaam hain.</p>
+</div>
+
+<div class="topic">
+<h3>11. Routing</h3>
+<p>Routing is the process of selecting a path through which data packets travel from source to destination. Router apni routing table dekhta hai, jisme destination networks aur next hop ki information hoti hai. Routes static (admin manually set kare) ya dynamic (routing protocols se automatically seekhe) ho sakte hain. Path chunne ke liye metrics use hote hain, jaise hop count, bandwidth, delay aur cost.</p>
+</div>
+
+<div class="topic">
+<h3>12. Congestion Control</h3>
+<p>Congestion occurs when network traffic exceeds available network capacity. Congestion control techniques help manage traffic and improve network performance. Congestion mein routers ke buffers bhar jate hain, delay badhta hai aur packets drop hote hain. Techniques do tarah ki hain: open-loop (pehle se rokna, jaise traffic shaping, admission control) aur closed-loop (congestion hone ke baad feedback se control, jaise choke packets, backpressure). Examples: Leaky Bucket aur Token Bucket algorithms.</p>
+</div>
+
+<div class="topic">
+<h3>13. Internetworking</h3>
+<p>Internetworking connects two or more separate networks so that devices can communicate across them. Ye networks alag technologies, protocols ya addressing wale ho sakte hain. Isme routers aur gateways jaise devices use hote hain jo ek network ke packets ko doosre network ke format mein translate aur forward karte hain. Internet sabse bada internetwork hai, aur IP is kaam ka common protocol hai.</p>
+</div>
+
+<div class="topic">
+<h3>14. Routing Algorithms</h3>
+<ul>
+<li><strong>Distance Vector Routing:</strong> Routers share routing information with their neighboring routers and use distance metrics to select routes. Har router apni routing table sirf apne neighbors ke saath periodically share karta hai aur Bellman-Ford algorithm se best route nikalta hai. Ise "routing by rumor" bhi kehte hain. Simple hai, par count-to-infinity problem aur slow convergence ki dikkat hoti hai. Example: RIP.</li>
+<li><strong>Link State Routing:</strong> Routers build a network topology map and calculate suitable paths. Har router apne direct links ki state (cost) poore network mein flood karta hai, aur Dijkstra's algorithm se shortest path nikalta hai. Convergence tez hai par zyada memory aur processing lagti hai. Example: OSPF.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>15. IPv4 and IPv6 Addressing</h3>
+<p>IPv4 aur IPv6 Network layer ke logical addresses hain jo har device ko network par unique pehchan dete hain. IPv4 ke lagbhag 4.3 billion addresses ab khatam hone wale hain, isliye bade address space wala IPv6 aaya, jo built-in security (IPsec) aur behtar routing efficiency bhi deta hai.</p>
+<table class="network-table">
+<tr><th>IPv4</th><th>IPv6</th></tr>
+<tr><td>32-bit address</td><td>128-bit address</td></tr>
+<tr><td>Example: 192.168.1.1</td><td>Example: 2001:db8::1</td></tr>
+<tr><td>Dotted decimal notation (4 octets)</td><td>Hexadecimal notation (colon separated)</td></tr>
+<tr><td>Smaller address space (about 4.3 billion)</td><td>Much larger address space</td></tr>
+</table>
+</div>
+
+<div class="topic">
+<h3>16. Firewall</h3>
+<p>A firewall is a network security system that monitors and controls incoming and outgoing traffic according to defined security rules. Ye hardware, software ya dono ho sakta hai, aur private network aur untrusted network (jaise Internet) ke beech baithta hai. Rules (IP address, port number, protocol) ke hisaab se traffic allow ya block hota hai. Types: packet-filtering, stateful inspection, proxy/application-level aur next-generation firewall.</p>
+</div>
+
+</div>
+</details>
+
+<!-- MODULE 4 -->
+<details class="module">
+<summary><span>Module 4 – Transport, Session, Presentation and Application Layers</span><span>10 Hours • CO4</span></summary>
+<div class="module-content">
+
+<div class="topic">
+<h3>1. Transport Layer</h3>
+<p>The Transport Layer is the fourth layer of the OSI model. It provides end-to-end or process-to-process communication between applications running on different hosts. Network layer sirf host-to-host delivery karti hai, lekin Transport layer ye pakka karti hai ki data us host ke sahi application (process) tak pahunche. Iska data unit TCP mein segment aur UDP mein datagram hota hai. Ye layer segmentation, reassembly, connection management, flow control, error control aur multiplexing jaise kaam karti hai. Main protocols TCP aur UDP hain.</p>
+</div>
+
+<div class="topic">
+<h3>2. Connection Management</h3>
+<p>Connection management establishes, maintains and terminates communication connections between devices. Ye teen phases mein hota hai: connection establishment, data transfer aur connection termination. TCP mein connection 3-way handshake (SYN, SYN-ACK, ACK) se establish hota hai, jisse dono taraf sequence numbers sync ho jate hain. Data transfer ke dauran connection maintain rehta hai. Kaam khatam hone par connection FIN aur ACK packets ke through gracefully terminate hota hai (4-way termination). Isse dono sides ko pata rehta hai ki communication kab shuru aur kab khatam hua.</p>
+</div>
+
+<div class="topic">
+<h3>3. Multiplexing</h3>
+<p>Transport-layer multiplexing allows multiple application processes to share network communication using port numbers. Ek computer par browser, email client aur music app ek saath network use kar sakte hain. Sender side par alag-alag applications ka data ek hi network connection par bheja jata hai (multiplexing), aur receiver side par Transport layer port number dekh kar data ko sahi application tak pahunchati hai (demultiplexing). Port number 16-bit hota hai (0 se 65535). Examples: HTTP port 80, HTTPS port 443, FTP port 21, DNS port 53.</p>
+</div>
+
+<div class="topic">
+<h3>4. Segmentation and Reassembly</h3>
+<p>Application se aane wala data bahut bada ho sakta hai, jabki network ek baar mein limited size ka data hi bhej sakta hai. Isliye Transport layer data ko chhote tukdon mein todti hai aur receiver par unhe wapas jodti hai.</p>
+<p><strong>Segmentation:</strong> Divides large application data into smaller units for transmission. Har segment ko sequence number diya jata hai, taaki receiver ko order pata rahe.</p>
+<p><strong>Reassembly:</strong> Combines received segments to reconstruct the original data. Segments alag-alag raste se aur galat order mein pahunch sakte hain, to receiver sequence numbers ki madad se unhe sahi order mein jod kar original data banata hai.</p>
+</div>
+
+<div class="topic">
+<h3>5. Host-to-Host Flow Control</h3>
+<p>It regulates the rate at which data is sent between communicating hosts to prevent receiver overload. Agar sender tez ho aur receiver dheema, to receiver ka buffer bhar jayega aur data lost hoga. TCP mein ye sliding window mechanism se hota hai: receiver apni window size (kitna data wo abhi le sakta hai) sender ko batata hai, aur sender utna hi data bhejta hai. Ye Data Link layer ke flow control se alag hai, kyunki ye link-to-link nahi balki end-to-end (host-to-host) hota hai.</p>
+</div>
+
+<div class="topic">
+<h3>6. Acknowledgement and Error Control</h3>
+<p>Acknowledgements inform the sender that data has been received. Error control helps detect lost, corrupted or incorrectly delivered data. Receiver har sahi mile data ke liye ACK bhejta hai. Agar sender ko ek tay samay (timeout) mein ACK na mile, to wo data dobara bhejta hai (retransmission). Corrupted data checksum se pakda jata hai, aur duplicate segments sequence number se pehchane jate hain. Isse TCP reliable delivery guarantee karta hai.</p>
+</div>
+
+<div class="topic">
+<h3>7. TCP – Transmission Control Protocol</h3>
+<p>TCP is a connection-oriented transport protocol. It provides reliable, ordered delivery of data using acknowledgements and retransmission mechanisms. Data bhejne se pehle 3-way handshake se connection banta hai, aur data sahi order mein bina loss ke pahunchta hai. Isme header bada hota hai (minimum 20 bytes), isliye overhead zyada hai, par reliability bahut achhi hai.</p>
+<ul>
+<li>Connection-oriented communication. Data se pehle connection establish hota hai.</li>
+<li>Reliable data delivery. Lost ya damaged data dobara bheja jata hai.</li>
+<li>Sequencing and acknowledgement. Sequence numbers se order maintain hota hai aur ACK se confirmation milta hai.</li>
+<li>Flow and congestion control. Window size se receiver overload aur network congestion dono control hote hain.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>8. UDP – User Datagram Protocol</h3>
+<p>UDP is a connectionless transport protocol. It sends datagrams without establishing a connection and does not guarantee delivery or ordering. Ye bina handshake ke seedha data bhej deta hai, isliye bahut fast hai. Iska header sirf 8 bytes ka hota hai. Jahan thoda data loss chalta hai par speed zaroori hai, wahan ye best hai.</p>
+<ul>
+<li>Connectionless communication. Pehle se connection nahi banta.</li>
+<li>Low protocol overhead. Header chhota aur processing kam hoti hai.</li>
+<li>No built-in retransmission guarantee. Lost data apne aap dobara nahi bheja jata.</li>
+<li>Commonly used in real-time applications. Jaise video streaming, online gaming, VoIP aur DNS queries.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>9. Difference Between TCP and UDP</h3>
+<p>TCP aur UDP dono Transport layer ke protocols hain. TCP reliability deta hai aur UDP speed. Application ki zaroorat ke hisaab se inme se ek chuna jata hai.</p>
+<table class="network-table">
+<tr><th>TCP</th><th>UDP</th></tr>
+<tr><td>Connection-oriented</td><td>Connectionless</td></tr>
+<tr><td>Reliable delivery</td><td>Delivery is not guaranteed</td></tr>
+<tr><td>Uses acknowledgements</td><td>No built-in acknowledgements</td></tr>
+<tr><td>Generally higher overhead (header minimum 20 bytes)</td><td>Lower overhead (header 8 bytes)</td></tr>
+<tr><td>Slower but reliable</td><td>Faster but unreliable</td></tr>
+<tr><td>Used by HTTP/HTTPS connections and file transfer applications</td><td>Used by DNS queries, streaming and real-time applications</td></tr>
+</table>
+</div>
+
+<div class="topic">
+<h3>10. Session Layer</h3>
+<p>The Session Layer is the fifth OSI layer. It establishes, manages and terminates logical communication sessions between applications. Session ek tarah ki ongoing conversation hai do applications ke beech, jaise login karke logout karne tak ka period. Ye layer is conversation ko shuru karti hai, chalati hai aur khatam karti hai. Ye dialog control bhi deti hai, yaani communication simplex, half-duplex ya full-duplex mein hogi, ye decide karna.</p>
+<ul>
+<li><strong>Logical Session Management:</strong> Manages communication sessions. Do applications ke beech session create, maintain aur close karta hai.</li>
+<li><strong>Token Management:</strong> Controls access to certain shared operations. Token jiske paas ho wahi critical operation kar sakta hai, jisse dono side ek hi time par operation nahi karte.</li>
+<li><strong>Synchronization:</strong> Uses checkpoints to help coordinate or resume data exchange. Bade data transfer mein checkpoints (synchronization points) lagaye jate hain, taaki failure hone par poora data dobara na bhejna pade, sirf last checkpoint se resume ho jaye.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>11. Presentation Layer</h3>
+<p>The Presentation Layer is the sixth OSI layer. It handles data representation so that different systems can understand exchanged information. Alag systems data ko alag format mein rakhte hain (jaise ASCII ya Unicode), to ye layer ek translator ki tarah format ko convert karti hai. Isko syntax aur semantics ki layer bhi kehte hain.</p>
+<ul>
+<li><strong>Data Presentation:</strong> Converts data into a suitable format. Sender ke format ko common format mein aur phir receiver ke format mein badalta hai (translation).</li>
+<li><strong>Compression:</strong> Reduces data size. Isse transmission fast hoti hai aur bandwidth bachti hai. Examples: ZIP, JPEG, MP3.</li>
+<li><strong>Encryption:</strong> Protects data by converting it into an unreadable form without the proper key. Sender par encryption hoti hai aur receiver par decryption, jisse data secure rehta hai.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>12. Application Layer</h3>
+<p>The Application Layer is the seventh OSI layer. It provides network services directly to user applications. Ye OSI model ki sabse upar wali layer hai jo user ke sabse nazdeek hai. Ye khud application nahi hai, balki wo protocols aur services deti hai jinhe applications network use karne ke liye call karti hain. Examples: web browsing (HTTP), file transfer (FTP), email (SMTP, POP3, IMAP), domain name lookup (DNS) aur remote login (Telnet).</p>
+</div>
+
+<div class="topic">
+<h3>13. HTTP and HTTPS</h3>
+<p>Dono protocols web par client (browser) aur server ke beech data exchange karte hain. Farq sirf security ka hai.</p>
+<ul>
+<li><strong>HTTP:</strong> Hypertext Transfer Protocol is used to transfer web resources between clients and servers. Browser request bhejta hai aur server response mein web page, image ya data deta hai. Ye default port 80 use karta hai aur TCP par chalta hai. Data plain text mein jata hai, isliye secure nahi hai.</li>
+<li><strong>HTTPS:</strong> HTTP secured using TLS encryption to protect communication. Ye default port 443 use karta hai. Data encrypt hota hai, isliye beech mein koi data padh ya badal nahi sakta. Server ki identity digital certificate se verify hoti hai. Banking aur login pages par ye zaroori hai.</li>
+</ul>
+</div>
+
+<div class="topic">
+<h3>14. Internet Browser</h3>
+<p>An internet browser is a software application used to access and display websites and web resources. Browser user ki taraf se web server ko HTTP/HTTPS request bhejta hai, aur response mein mile HTML, CSS aur JavaScript ko interpret karke web page screen par dikhata hai. Ye URL, bookmarks, history, tabs aur cookies jaise features bhi deta hai.</p>
+<p><strong>Examples:</strong> Google Chrome, Mozilla Firefox, Microsoft Edge and Safari.</p>
+</div>
+
+<div class="topic">
+<h3>15. FTP</h3>
+<p>File Transfer Protocol (FTP) is used to transfer files between a client and a server over a network. Isse files upload (client se server) aur download (server se client) dono kiye ja sakte hain. FTP TCP par chalta hai aur do connections use karta hai: control connection (commands ke liye, port 21) aur data connection (asli file transfer ke liye, port 20). Ismein username-password login hota hai, par data encrypted nahi hota, isliye secure transfer ke liye SFTP ya FTPS use hota hai.</p>
+</div>
+
+<div class="topic">
+<h3>16. Telnet</h3>
+<p>Telnet is a protocol used for remote text-based access to another computer. It does not provide encryption, so it is generally unsuitable for secure remote administration. Isse user ek computer par baith kar doosre (remote) computer ke command line ko chala sakta hai, jaise wo us ke saamne baitha ho. Ye TCP par port 23 use karta hai. Username, password aur saara data plain text mein jata hai, isliye koi bhi beech mein padh sakta hai. Isi wajah se aajkal iski jagah SSH use hota hai.</p>
+</div>
+
+<div class="topic">
+<h3>17. DNS</h3>
+<p>Domain Name System (DNS) translates human-readable domain names into IP addresses. Insaan ke liye www.google.com yaad rakhna aasan hai, par computers IP address se baat karte hain. DNS ek internet ki phonebook ki tarah naam ko IP address mein badalta hai. Ye distributed hierarchical database hai jisme root servers, TLD servers (.com, .in) aur authoritative servers hote hain. Ye aam taur par UDP port 53 use karta hai.</p>
+<p><strong>Example:</strong> A DNS lookup helps a browser find the IP address associated with a website domain. Jab aap browser mein koi website type karte ho, to browser pehle DNS se uska IP address puchta hai aur phir us IP par request bhejta hai.</p>
+</div>
+
+<div class="topic">
+<h3>18. Email System</h3>
+<p>An email system allows users to send and receive electronic messages over the Internet. Isme user email client (jaise Gmail ya Outlook) se message likhta hai, jo mail server tak jata hai, server se server ko forward hota hai aur receiver ke mailbox mein store hota hai. Bhejne aur paane ke liye alag protocols use hote hain.</p>
+<ul>
+<li><strong>SMTP:</strong> Used to send email. Simple Mail Transfer Protocol sender se mail server tak aur ek mail server se doosre mail server tak mail bhejta hai. Ye "push" protocol hai aur port 25 use karta hai.</li>
+<li><strong>POP3:</strong> Used to retrieve email, often by downloading it to a client. Post Office Protocol version 3 mail ko server se device par download karta hai, aur aam taur par server se delete kar deta hai. Isliye mail ek hi device par rehta hai. Port 110 use hota hai.</li>
+<li><strong>IMAP:</strong> Used to access and synchronize email stored on a mail server. Internet Message Access Protocol mail ko server par hi rakhta hai aur sab devices par synchronize karta hai. Isliye mobile aur laptop dono par same mailbox dikhta hai. Port 143 use hota hai.</li>
+</ul>
+</div>
+
+</div>
+</details>
+<section class="network-section">
+<h2>Quick Revision – Important Full Forms</h2>
+<table class="network-table">
+<tr><th>Abbreviation</th><th>Full Form</th></tr>
+<tr><td>OSI</td><td>Open Systems Interconnection</td></tr>
+<tr><td>TCP</td><td>Transmission Control Protocol</td></tr>
+<tr><td>UDP</td><td>User Datagram Protocol</td></tr>
+<tr><td>IP</td><td>Internet Protocol</td></tr>
+<tr><td>LAN</td><td>Local Area Network</td></tr>
+<tr><td>WAN</td><td>Wide Area Network</td></tr>
+<tr><td>MAN</td><td>Metropolitan Area Network</td></tr>
+<tr><td>VPN</td><td>Virtual Private Network</td></tr>
+<tr><td>DNS</td><td>Domain Name System</td></tr>
+<tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+<tr><td>FTP</td><td>File Transfer Protocol</td></tr>
+<tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td></tr>
+<tr><td>CRC</td><td>Cyclic Redundancy Check</td></tr>
+<tr><td>ISDN</td><td>Integrated Services Digital Network</td></tr>
+<tr><td>PSTN</td><td>Public Switched Telephone Network</td></tr>
+</table>
+</section>
+
+<section class="network-section">
+<h2>End of Computer Network Notes</h2>
+<p>
+These notes cover the four modules of BCADSN23204.
+Revise the definitions, diagrams, differences and protocol functions
+for examination preparation.
+</p>
+<p><strong>Keep Learning. Keep Networking. Keep Coding.</strong></p>
+<p>— CodeWithAnkit</p>
+</section>
+
+</main>
+
+<footer class="footer">
+<p>© 2026 CodeWithAnkit. All Rights Reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+function toggleModules(open){
+    document.querySelectorAll('.module').forEach(module=>{
+        module.open=open;
+    });
+}
+</script>
+
+</body>
+</html>

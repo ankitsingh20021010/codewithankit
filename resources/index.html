@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Free BCA study notes, programming resources, computer science notes and PDF resources by CodeWithAnkit.">
+    <meta name="author" content="Ankit Kumar">
+
+    <title>Study Notes & Resources | CodeWithAnkit</title>
+
+    <link rel="icon" href="../assets/images/logo.jpg">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* NOTES PAGE */
+
+        .notes-hero {
+            padding: 85px 0 65px;
+            background: linear-gradient(135deg, #eff6ff, #ffffff);
+            text-align: center;
+        }
+
+        .notes-hero-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .notes-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .notes-hero h1 {
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.15;
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .notes-hero h1 span {
+            color: #2563eb;
+        }
+
+        .notes-hero p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .notes-search {
+            max-width: 550px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 7px 17px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        .notes-search i {
+            color: #64748b;
+        }
+
+        .notes-search input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 12px 0;
+            font-size: 14px;
+            background: transparent;
+            color: #0f172a;
+        }
+
+        .notes-main {
+            padding: 65px 0 85px;
+            background: #f8fafc;
+        }
+
+        .notes-heading {
+            margin-bottom: 35px;
+        }
+
+        .notes-heading h2 {
+            color: #0f172a;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .notes-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .subject-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 25px 20px;
+            min-height: 195px;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            transition: 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: #93c5fd;
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.09);
+        }
+
+        .subject-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .subject-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .subject-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .subject-card .subject-link {
+            margin-top: auto;
+            font-size: 13px;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .subject-card .subject-link i {
+            margin-left: 5px;
+            transition: 0.2s;
+        }
+
+        .subject-card:hover .subject-link i {
+            transform: translateX(4px);
+        }
+
+        .subject-card.coming-soon {
+            opacity: 0.78;
+            cursor: default;
+        }
+
+        .subject-card.coming-soon:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: #e2e8f0;
+        }
+
+        .coming-label {
+            position: absolute;
+            top: 17px;
+            right: 15px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 5px 8px;
+            border-radius: 20px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 45px 15px;
+            color: #64748b;
+        }
+
+        .notes-bottom {
+            margin-top: 55px;
+            background: #0f172a;
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .notes-bottom h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .notes-bottom p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .notes-bottom a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+            background: #2563eb;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1000px) {
+            .notes-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .notes-hero {
+                padding: 65px 0 45px;
+            }
+
+            .notes-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 13px;
+            }
+
+            .subject-card {
+                padding: 19px 15px;
+                min-height: 185px;
+            }
+
+            .subject-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 19px;
+            }
+
+            .subject-card h3 {
+                font-size: 15px;
+            }
+
+            .notes-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+
+            <a href="../index.html" class="brand">
+                <img src="../assets/images/logo.jpg" alt="CodeWithAnkit Logo">
+                <span>CodeWith<span class="brand-highlight">Ankit</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../projects.html" class="nav-link">Projects</a>
+                <a href="index.html" class="nav-link active">Study Notes</a>
+                <a href="../contact.html" class="nav-link">Contact</a>
+                <a href="https://youtube.com/@codewithankitbbd-lko"
+                   target="_blank" rel="noopener noreferrer" class="nav-youtube">
+                    <i class="fab fa-youtube"></i> YouTube
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="notes-hero">
+        <div class="container notes-hero-content">
+
+            <span class="notes-badge">
+                <i class="fas fa-graduation-cap"></i>
+                CODEWITHANKIT LEARNING HUB
+            </span>
+
+            <h1>
+                Study Smarter.<br>
+                Learn <span>Better.</span>
+            </h1>
+
+            <p>
+                Explore free study notes, programming resources,
+                important topics and learning materials for computer
+                science students.
+            </p>
+
+            <div class="notes-search">
+                <i class="fas fa-search"></i>
+                <input type="search" id="subject-search"
+                    placeholder="Search subjects, e.g. Java, DBMS, Python..."
+                    aria-label="Search study subjects">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SUBJECTS -->
+    <main class="notes-main">
+        <div class="container">
+
+            <div class="notes-heading">
+                <h2>Explore Study Notes</h2>
+                <p>Choose a subject to explore its notes and learning resources.</p>
+            </div>
+
+            <div class="notes-grid" id="notes-grid">
+
+                <!-- PROGRAMMING -->
+                <a href="java/index.html" class="subject-card">
+                    <div class="subject-icon"><i class="fab fa-java"></i></div>
+                    <h3>Java Programming</h3>
+                    <p>Core Java, OOP concepts, collections and programming.</p>
+                    <span class="subject-link">Explore Notes <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="python/python.html" class="subject-card">
+                    <div class="subject-icon"><i class="fab fa-python"></i></div>
+                    <h3>Python</h3>
+                    <p>Python basics, syntax and programming concepts.</p>
+                    <span class="subject-link">Explore Notes <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="dbms/dbms.html" class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-database"></i></div>
+                    <h3>DBMS</h3>
+                    <p>Database concepts, SQL and database management.</p>
+                    <span class="subject-link">Explore Notes <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="computer_networks/cn.html" class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Computer Networks</h3>
+                    <p>Networking concepts, protocols and communication.</p>
+                    <span class="subject-link">Explore Notes <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <!-- COMPUTER SCIENCE -->
+                <a href="DAA/DAA.html" class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-code"></i></div>
+                    <h3>DAA</h3>
+                    <p>Design and analysis of algorithms and problem solving.</p>
+                    <span class="subject-link">Explore Notes <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="../os/index.html" class="subject-card coming-soon">
+                    <span class="coming-label">Coming Soon</span>
+                    <div class="subject-icon"><i class="fas fa-desktop"></i></div>
+                    <h3>Operating System</h3>
+                    <p>Processes, memory management and operating systems.</p>
+                    <span class="subject-link">Coming Soon</span>
+                </a>
+                <a href="cloud_computing/index.html" class="subject-card">
+    <div class="subject-icon">
+        <i class="fas fa-cloud"></i>
+    </div>
+    <h3>Cloud Computing</h3>
+    <p>
+        Cloud fundamentals, IBM Cloud, DevOps, REST APIs,
+        Watson services, Docker and Kubernetes.
+    </p>
+    <span class="subject-link">Explore Notes <i class="fas fa-arrow-right"></i></span>
+</a>
+
+                <a href="fcpc/fcpc.html" class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-file-lines"></i></div>
+                    <h3>FCPC</h3>
+                    <p>Subject notes and academic study materials.</p>
+                    <span class="subject-link">Explore Notes <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="#" class="subject-card coming-soon">
+                    <span class="coming-label">Coming Soon</span>
+                    <div class="subject-icon"><i class="fab fa-linux"></i></div>
+                    <h3>Linux</h3>
+                    <p>Linux commands, shell scripting and fundamentals.</p>
+                    <span class="subject-link">Coming Soon</span>
+                </a>
+
+                <!-- DATA SCIENCE & AI -->
+                <a href="#" class="subject-card coming-soon">
+                    <span class="coming-label">Coming Soon</span>
+                    <div class="subject-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>AI concepts, fundamentals and learning resources.</p>
+                    <span class="subject-link">Coming Soon</span>
+                </a>
+
+                <a href="#" class="subject-card coming-soon">
+                    <span class="coming-label">Coming Soon</span>
+                    <div class="subject-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Data Science</h3>
+                    <p>Data analysis, statistics and data science concepts.</p>
+                    <span class="subject-link">Coming Soon</span>
+                </a>
+
+                <a href="#" class="subject-card coming-soon">
+                    <span class="coming-label">Coming Soon</span>
+                    <div class="subject-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Machine Learning</h3>
+                    <p>ML algorithms, models and machine learning basics.</p>
+                    <span class="subject-link">Coming Soon</span>
+                </a>
+
+                <a href="#" class="subject-card coming-soon">
+                    <span class="coming-label">Coming Soon</span>
+                    <div class="subject-icon"><i class="fas fa-diagram-project"></i></div>
+                    <h3>DSC</h3>
+                    <p>Data structures and computer science study material.</p>
+                    <span class="subject-link">Coming Soon</span>
+                </a>
+
+                <!-- OTHER RESOURCES -->
+                <a href="#" class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-file-pdf"></i></div>
+                    <h3>YouTube PDFs</h3>
+                    <p>PDF resources and materials related to video lessons.</p>
+                    <span class="subject-link">Explore PDFs <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="#" class="subject-card coming-soon">
+                    <span class="coming-label">Coming Soon</span>
+                    <div class="subject-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>E-Governance</h3>
+                    <p>Digital governance concepts and academic resources.</p>
+                    <span class="subject-link">Coming Soon</span>
+                </a>
+
+            </div>
+
+            <div class="no-results" id="no-results">
+                <i class="fas fa-folder-open fa-2x"></i>
+                <h3>No subjects found</h3>
+                <p>Try searching with another subject name.</p>
+            </div>
+
+            <!-- BOTTOM CTA -->
+            <div class="notes-bottom">
+                <div>
+                    <h3>Learn with CodeWithAnkit</h3>
+                    <p>Explore programming tutorials and educational videos.</p>
+                </div>
+
+                <a href="https://youtube.com/@codewithankitbbd-lko"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-youtube"></i> Visit YouTube
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+                <a href="../index.html" class="brand">
+                    <img src="../assets/images/logo.jpg" alt="CodeWithAnkit Logo">
+                    <span>CodeWith<span class="brand-highlight">Ankit</span></span>
+                </a>
+
+                <p>Empowering students through technology and education.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Resources</h3>
+                <a href="index.html">Study Notes</a>
+                <a href="../youtube.html">YouTube PDFs</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Connect</h3>
+                <a href="https://github.com/ankitsingh20021010" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://youtube.com/@codewithankitbbd-lko" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="mailto:ankitsingh20021010@gmail.com">Email</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="current-year"></span> CodeWithAnkit. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- SEARCH + NAVIGATION -->
+    <script>
+        const searchInput = document.getElementById("subject-search");
+        const subjectCards = document.querySelectorAll(".subject-card");
+        const noResults = document.getElementById("no-results");
+
+        searchInput.addEventListener("input", function () {
+            const searchValue = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            subjectCards.forEach(function (card) {
+                const subjectName = card.innerText.toLowerCase();
+                const isMatch = subjectName.includes(searchValue);
+
+                card.style.display = isMatch ? "flex" : "none";
+
+                if (isMatch) visibleCount++;
+            });
+
+            noResults.style.display = visibleCount === 0 ? "block" : "none";
+        });
+
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+    </script>
+
+    <script src="../js/script.js"></script>
+
+</body>
+</html>

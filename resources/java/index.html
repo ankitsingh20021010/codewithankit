@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Notes | CodeWithAnkit</title>
+    <meta name="description" content="BCA Data Science and AI Java notes covering all four modules of Object Oriented Programming Using Java.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .java-page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 40px 20px 70px;
+        }
+        .java-hero {
+            padding: 38px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #101d35, #153e68);
+            color: white;
+            margin-bottom: 28px;
+        }
+        .java-hero h1 { font-size: clamp(28px, 5vw, 42px); margin: 12px 0; }
+        .java-hero p { color: #d5e5f8; line-height: 1.7; }
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .course-meta span {
+            background: #ffffff18;
+            border: 1px solid #ffffff30;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+        .java-section {
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 14px;
+            padding: 24px;
+            margin: 22px 0;
+        }
+        .java-section h2 { margin-top: 0; }
+        .java-section p, .java-section li { line-height: 1.8; }
+        .outcome-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+        .outcome-card {
+            padding: 16px;
+            border: 1px solid var(--border-color, #ddd);
+            border-radius: 10px;
+        }
+        .outcome-card strong { color: #1684d6; }
+        .module {
+            border: 1px solid var(--border-color, #ddd);
+            border-radius: 14px;
+            margin: 18px 0;
+            overflow: hidden;
+        }
+        .module summary {
+            cursor: pointer;
+            padding: 20px;
+            font-weight: 700;
+            background: var(--card-bg, #f8fafc);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .module summary:hover { background: var(--hover-bg, #eef5fc); }
+        .module-content { padding: 22px; }
+        .topic {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color, #e5e7eb);
+        }
+        .topic:last-child { border-bottom: 0; }
+        .topic h3 { margin: 0 0 8px; font-size: 18px; }
+        .topic p { line-height: 1.8; }
+        .code-example {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 16px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .note-tag {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: #e8f3ff;
+            color: #075a9e;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .module-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+        .module-tools button {
+            padding: 9px 14px;
+            border: 1px solid var(--border-color, #ddd);
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--card-bg, white);
+        }
+        @media(max-width:600px) {
+            .java-page { padding: 22px 14px 50px; }
+            .java-hero { padding: 24px 20px; }
+            .java-section { padding: 18px; }
+            .module summary { padding: 16px; }
+            .module-content { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="nav-container">
+        <a href="index.html" class="brand">
+            Code<span class="brand-highlight">WithAnkit</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <nav class="nav-menu" id="nav-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="projects.html" class="nav-link">Projects</a>
+            <a href="youtube.html" class="nav-link active">Java Notes</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="https://www.youtube.com/@codewithankitbbd-lko" class="nav-youtube" target="_blank">YouTube</a>
+        </nav>
+    </div>
+</header>
+
+<main class="java-page">
+
+    <section class="java-hero">
+        <span class="note-tag">BCA DS & AI • Semester III</span>
+        <h1>Object Oriented Programming Using Java</h1>
+        <p>
+            Complete syllabus-based study notes for BCA students.
+            Learn Java fundamentals, OOP concepts, inheritance,
+            interfaces, exception handling, multithreading and AWT.
+        </p>
+        <div class="course-meta">
+            <span>Course Code: BCADSN23205</span>
+            <span>Course Type: DSC</span>
+            <span>Credits: 3</span>
+            <span>L-T-P: 2-1-0</span>
+            <span>Year II • Semester III</span>
+        </div>
+    </section>
+
+    <section class="java-section">
+        <h2>Course Objectives</h2>
+        <p>
+            The main objective of this subject is to introduce the fundamental
+            concepts of Object-Oriented Programming and develop competence in
+            using the Java programming language to create small and medium-sized
+            applications that follow acceptable coding and performance standards.
+        </p>
+    </section>
+
+    <section class="java-section">
+        <h2>Course Outcomes</h2>
+        <div class="outcome-grid">
+            <div class="outcome-card">
+                <strong>CO1</strong>
+                <p>Understand the concept of object-oriented programming and implement it in Java.</p>
+            </div>
+            <div class="outcome-card">
+                <strong>CO2</strong>
+                <p>Understand OOP building blocks such as classes, objects and methods.</p>
+            </div>
+            <div class="outcome-card">
+                <strong>CO3</strong>
+                <p>Understand inheritance, packages and interfaces.</p>
+            </div>
+            <div class="outcome-card">
+                <strong>CO4</strong>
+                <p>Implement multithreading and design GUI using AWT controls and event handling.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="module-tools">
+        <button onclick="toggleModules(true)">Expand All Modules</button>
+        <button onclick="toggleModules(false)">Collapse All Modules</button>
+    </div>
+
+    <!-- MODULE 1 -->
+    <details class="module" open>
+        <summary>
+            <span>Module 1 – Introduction to Java</span>
+            <span>12 Hours • CO1</span>
+        </summary>
+        <div class="module-content">
+
+            <div class="topic">
+                <h3>1. Introduction to Java</h3>
+                <p>
+                    Java is a high-level, object-oriented, class-based programming
+                    language. It is designed to be platform-independent and is widely
+                    used for desktop, web, enterprise and Android development.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>2. Evolution and Features of Java</h3>
+                <p>
+                    Java was developed by Sun Microsystems. Its important features include:
+                </p>
+                <ul>
+                    <li>Simple and easy to learn</li>
+                    <li>Object-oriented</li>
+                    <li>Platform-independent</li>
+                    <li>Secure and robust</li>
+                    <li>Portable</li>
+                    <li>Multithreaded</li>
+                    <li>Distributed</li>
+                    <li>High performance through runtime optimization</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>3. Bytecode and Java Virtual Machine (JVM)</h3>
+                <p>
+                    Bytecode is the intermediate code generated by the Java compiler.
+                    JVM (Java Virtual Machine) executes this bytecode, allowing Java
+                    programs to run on different platforms.
+                </p>
+                <p><strong>Flow:</strong> Java Source Code → Compiler → Bytecode → JVM → Output</p>
+            </div>
+
+            <div class="topic">
+                <h3>4. JDK, JRE and JVM</h3>
+                <ul>
+                    <li><strong>JDK:</strong> Java Development Kit, used to develop and compile Java programs.</li>
+                    <li><strong>JRE:</strong> Java Runtime Environment, provides the environment to run Java applications.</li>
+                    <li><strong>JVM:</strong> Executes Java bytecode.</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>5. Structure of a Simple Java Program</h3>
+                <pre class="code-example"><code>class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello Java");
+    }
+}</code></pre>
+                <p>
+                    The main() method is the entry point of a basic Java application.
+                    System.out.println() displays output on the console.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>6. Compiling and Interpreting Java Applications</h3>
+                <p>
+                    A Java source file is saved with the .java extension. The javac
+                    compiler converts it into bytecode stored in a .class file.
+                    The java command runs the compiled class.
+                </p>
+                <pre class="code-example"><code>javac Hello.java
+java Hello</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>7. Java Tokens</h3>
+                <p>
+                    Tokens are the smallest individual elements of a Java program.
+                    They include keywords, identifiers, literals, operators and separators.
+                </p>
+                <ul>
+                    <li><strong>Keywords:</strong> Reserved words such as class, int, if, static.</li>
+                    <li><strong>Identifiers:</strong> Names given to variables, classes and methods.</li>
+                    <li><strong>Literals:</strong> Fixed values such as 10, 3.5 and "Hello".</li>
+                    <li><strong>Operators:</strong> Symbols used to perform operations.</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>8. Data Types</h3>
+                <p>Java data types are divided into two main categories:</p>
+                <ul>
+                    <li><strong>Primitive:</strong> byte, short, int, long, float, double, char and boolean.</li>
+                    <li><strong>Non-Primitive:</strong> String, arrays, classes and interfaces.</li>
+                </ul>
+                <pre class="code-example"><code>int age = 20;
+double price = 99.50;
+char grade = 'A';
+boolean isPassed = true;
+String name = "Ankit";</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>9. Operators and Expressions</h3>
+                <ul>
+                    <li>Arithmetic: +, -, *, /, %</li>
+                    <li>Relational: ==, !=, greater than, less than</li>
+                    <li>Logical: &&, ||, !</li>
+                    <li>Assignment: =, +=, -=</li>
+                    <li>Unary: ++, --</li>
+                    <li>Conditional: ? :</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>10. Control Statements and Looping</h3>
+                <p>
+                    Control statements determine the flow of program execution.
+                    Java supports if, if-else, switch, for, while and do-while.
+                </p>
+                <pre class="code-example"><code>for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>11. Arrays</h3>
+                <p>
+                    An array stores multiple values of the same data type in a single
+                    variable. Java supports single-dimensional and multidimensional arrays.
+                </p>
+                <pre class="code-example"><code>int[] numbers = {10, 20, 30, 40};
+
+for (int n : numbers) {
+    System.out.println(n);
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>12. String and StringBuffer Classes</h3>
+                <p>
+                    String represents a sequence of characters. String objects are immutable.
+                    StringBuffer represents a mutable sequence of characters.
+                </p>
+                <pre class="code-example"><code>String name = "Ankit";
+System.out.println(name.length());
+System.out.println(name.toUpperCase());
+
+StringBuffer sb = new StringBuffer("Hello");
+sb.append(" Java");
+System.out.println(sb);</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>13. Command Line Arguments</h3>
+                <p>
+                    Command line arguments are values passed to a Java program when
+                    it is executed. They are received through String[] args.
+                </p>
+                <pre class="code-example"><code>class ArgumentDemo {
+    public static void main(String[] args) {
+        System.out.println(args[0]);
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>14. Wrapper Classes</h3>
+                <p>
+                    Wrapper classes convert primitive data types into objects.
+                    Examples include Integer, Double, Character, Boolean and Float.
+                </p>
+                <pre class="code-example"><code>int a = 10;
+Integer obj = Integer.valueOf(a);
+
+int b = obj.intValue();
+System.out.println(b);</code></pre>
+            </div>
+        </div>
+    </details>
+
+    <!-- MODULE 2 -->
+    <details class="module">
+        <summary>
+            <span>Module 2 – Classes, Objects and Methods</span>
+            <span>10 Hours • CO2</span>
+        </summary>
+        <div class="module-content">
+
+            <div class="topic">
+                <h3>1. Class</h3>
+                <p>
+                    A class is a blueprint or template used to create objects.
+                    It contains data members and methods.
+                </p>
+                <pre class="code-example"><code>class Student {
+    int rollNo;
+    String name;
+
+    void display() {
+        System.out.println(rollNo + " " + name);
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>2. Object and Object Reference</h3>
+                <p>
+                    An object is an instance of a class. An object reference stores
+                    the reference used to access an object.
+                </p>
+                <pre class="code-example"><code>Student s1 = new Student();
+s1.rollNo = 101;
+s1.name = "Ankit";
+s1.display();</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>3. Methods in Java</h3>
+                <p>
+                    A method is a block of code that performs a particular task.
+                    It can accept parameters and may return a value.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>4. Method Overloading</h3>
+                <p>
+                    Method overloading means defining multiple methods with the same
+                    name but different parameter lists in the same class.
+                </p>
+                <pre class="code-example"><code>class Calculator {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>5. Constructor and Constructor Overloading</h3>
+                <p>
+                    A constructor is a special member of a class that initializes
+                    objects. Its name is the same as the class name and it has no
+                    return type. Constructor overloading uses different parameter lists.
+                </p>
+                <pre class="code-example"><code>class Student {
+    String name;
+    int age;
+
+    Student() {
+        name = "Unknown";
+        age = 0;
+    }
+
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>6. Passing and Returning Objects from Methods</h3>
+                <p>
+                    Java allows objects to be passed as method arguments and object
+                    references to be returned from methods.
+                </p>
+                <pre class="code-example"><code>class Demo {
+    int value;
+
+    Demo createObject() {
+        Demo d = new Demo();
+        d.value = 100;
+        return d;
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>7. new Operator</h3>
+                <p>
+                    The new operator is used to create objects and allocate memory
+                    for them at runtime.
+                </p>
+                <pre class="code-example"><code>Student s = new Student();</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>8. this Keyword</h3>
+                <p>
+                    The this keyword refers to the current object. It is commonly
+                    used to distinguish instance variables from local variables.
+                </p>
+                <pre class="code-example"><code>class Student {
+    int age;
+
+    Student(int age) {
+        this.age = age;
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>9. static Keyword</h3>
+                <p>
+                    The static keyword makes a member belong to the class rather
+                    than to individual objects. Static variables and methods can
+                    be accessed using the class name.
+                </p>
+                <pre class="code-example"><code>class Counter {
+    static int count = 0;
+
+    Counter() {
+        count++;
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>10. finalize() Method</h3>
+                <p>
+                    finalize() was historically associated with cleanup before
+                    garbage collection. It is deprecated and should not be relied
+                    upon for resource management in modern Java.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>11. Visibility Modifiers</h3>
+                <ul>
+                    <li><strong>public:</strong> Accessible from anywhere.</li>
+                    <li><strong>private:</strong> Accessible only within the same class.</li>
+                    <li><strong>protected:</strong> Accessible within the same package and subclasses.</li>
+                    <li><strong>default:</strong> Accessible within the same package.</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>12. Nested and Inner Classes</h3>
+                <p>
+                    A nested class is a class declared inside another class.
+                    A non-static nested class is called an inner class.
+                </p>
+                <pre class="code-example"><code>class Outer {
+    class Inner {
+        void show() {
+            System.out.println("Inner Class");
+        }
+    }
+}</code></pre>
+            </div>
+        </div>
+    </details>
+
+    <!-- MODULE 3 -->
+    <details class="module">
+        <summary>
+            <span>Module 3 – Inheritance, Polymorphism, Packages and I/O</span>
+            <span>11 Hours • CO3</span>
+        </summary>
+        <div class="module-content">
+
+            <div class="topic">
+                <h3>1. Inheritance in Java</h3>
+                <p>
+                    Inheritance is an OOP feature in which one class acquires the
+                    properties and methods of another class. The existing class is
+                    called the parent or superclass, and the new class is called
+                    the child or subclass.
+                </p>
+                <pre class="code-example"><code>class Animal {
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking");
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>2. Types of Inheritance</h3>
+                <ul>
+                    <li>Single Inheritance</li>
+                    <li>Multilevel Inheritance</li>
+                    <li>Hierarchical Inheritance</li>
+                    <li>Multiple inheritance through interfaces</li>
+                    <li>Hybrid inheritance through interfaces</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>3. Member Access Rules</h3>
+                <p>
+                    Access modifiers control the visibility of class members.
+                    Private members are not directly accessible in subclasses.
+                    Public and protected members have broader accessibility,
+                    subject to their access rules.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>4. this and super Keywords</h3>
+                <p>
+                    this refers to the current object. super refers to the immediate
+                    parent class object and is used to access parent class members
+                    and constructors.
+                </p>
+                <pre class="code-example"><code>class Parent {
+    int x = 10;
+}
+
+class Child extends Parent {
+    int x = 20;
+
+    void show() {
+        System.out.println(this.x);
+        System.out.println(super.x);
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>5. Abstract Class</h3>
+                <p>
+                    An abstract class is declared using the abstract keyword.
+                    It cannot be instantiated directly and may contain abstract
+                    as well as non-abstract methods.
+                </p>
+                <pre class="code-example"><code>abstract class Shape {
+    abstract void draw();
+}
+
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing Circle");
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>6. Dynamic Method Dispatch</h3>
+                <p>
+                    Dynamic method dispatch is a process in which an overridden
+                    method is called at runtime based on the actual object type.
+                    It supports runtime polymorphism.
+                </p>
+                <pre class="code-example"><code>class Animal {
+    void sound() {
+        System.out.println("Animal Sound");
+    }
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Bark");
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.sound();
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>7. final Keyword</h3>
+                <ul>
+                    <li>Final variable: value cannot be reassigned.</li>
+                    <li>Final method: cannot be overridden.</li>
+                    <li>Final class: cannot be extended.</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>8. Packages</h3>
+                <p>
+                    A package is a group of related classes and interfaces.
+                    Packages help organize code and avoid naming conflicts.
+                </p>
+                <pre class="code-example"><code>package mypackage;
+
+public class Message {
+    public void show() {
+        System.out.println("Hello Package");
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>9. Importing Packages</h3>
+                <p>
+                    The import keyword allows a program to use classes from another
+                    package without writing their fully qualified names.
+                </p>
+                <pre class="code-example"><code>import java.util.Scanner;</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>10. Interfaces</h3>
+                <p>
+                    An interface defines a contract that implementing classes agree
+                    to follow. A class uses the implements keyword to implement an
+                    interface. Interfaces can also extend other interfaces.
+                </p>
+                <pre class="code-example"><code>interface Printable {
+    void print();
+}
+
+class Document implements Printable {
+    public void print() {
+        System.out.println("Printing Document");
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>11. I/O Streams</h3>
+                <p>
+                    A stream is a flow of data between a source and a destination.
+                    Java provides byte streams and character streams.
+                </p>
+                <ul>
+                    <li><strong>Byte Streams:</strong> InputStream and OutputStream.</li>
+                    <li><strong>Character Streams:</strong> Reader and Writer.</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>12. Console Input and Output</h3>
+                <p>
+                    Scanner can be used to read console input, while
+                    System.out.println() is used to display console output.
+                </p>
+                <pre class="code-example"><code>import java.util.Scanner;
+
+class InputDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter your name: ");
+        String name = sc.nextLine();
+
+        System.out.println("Hello " + name);
+        sc.close();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </details>
+
+    <!-- MODULE 4 -->
+    <details class="module">
+        <summary>
+            <span>Module 4 – Exception Handling, Multithreading and AWT</span>
+            <span>CO4</span>
+        </summary>
+        <div class="module-content">
+
+            <div class="topic">
+                <h3>1. Exception Handling</h3>
+                <p>
+                    Exception handling is a mechanism used to handle runtime errors
+                    so that the normal flow of a program can be maintained.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>2. Types of Exceptions</h3>
+                <ul>
+                    <li><strong>Checked Exceptions:</strong> Checked at compile time.</li>
+                    <li><strong>Unchecked Exceptions:</strong> Occur at runtime.</li>
+                    <li><strong>Errors:</strong> Serious problems generally outside normal application recovery.</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>3. try, catch and finally</h3>
+                <p>
+                    The try block contains code that may generate an exception.
+                    The catch block handles the exception, and finally is used
+                    for code that should run after try/catch processing.
+                </p>
+                <pre class="code-example"><code>class ExceptionDemo {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
+        } finally {
+            System.out.println("Program completed");
+        }
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>4. throw and throws Keywords</h3>
+                <ul>
+                    <li><strong>throw:</strong> Used to explicitly throw an exception.</li>
+                    <li><strong>throws:</strong> Declares possible exceptions in a method signature.</li>
+                </ul>
+                <pre class="code-example"><code>class Test {
+    static void checkAge(int age) {
+        if (age < 18) {
+            throw new IllegalArgumentException("Not eligible");
+        }
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>5. Creating Custom Exception Classes</h3>
+                <p>
+                    A custom exception is a user-defined exception class.
+                    It can extend Exception or RuntimeException.
+                </p>
+                <pre class="code-example"><code>class MyException extends Exception {
+    MyException(String message) {
+        super(message);
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>6. Multithreading</h3>
+                <p>
+                    Multithreading is the process of executing multiple threads
+                    concurrently within a program. A thread is a lightweight unit
+                    of execution.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>7. Thread Life Cycle</h3>
+                <p>Java thread states include:</p>
+                <ul>
+                    <li>NEW</li>
+                    <li>RUNNABLE</li>
+                    <li>BLOCKED</li>
+                    <li>WAITING</li>
+                    <li>TIMED_WAITING</li>
+                    <li>TERMINATED</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>8. Creating Thread Using Thread Class</h3>
+                <pre class="code-example"><code>class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread is running");
+    }
+
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        t.start();
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>9. Creating Thread Using Runnable Interface</h3>
+                <pre class="code-example"><code>class MyTask implements Runnable {
+    public void run() {
+        System.out.println("Runnable thread running");
+    }
+
+    public static void main(String[] args) {
+        MyTask task = new MyTask();
+        Thread t = new Thread(task);
+        t.start();
+    }
+}</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>10. Thread Priority</h3>
+                <p>
+                    Java thread priority ranges from 1 to 10.
+                    MIN_PRIORITY is 1, NORM_PRIORITY is 5 and MAX_PRIORITY is 10.
+                    Priority is a scheduling hint and does not guarantee execution order.
+                </p>
+                <pre class="code-example"><code>Thread t = new Thread();
+t.setPriority(Thread.MAX_PRIORITY);
+System.out.println(t.getPriority());</code></pre>
+            </div>
+
+            <div class="topic">
+                <h3>11. AWT (Abstract Window Toolkit)</h3>
+                <p>
+                    AWT is a Java GUI toolkit used to create graphical user
+                    interfaces with components such as buttons, labels and text fields.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>12. AWT Class Hierarchy</h3>
+                <p>
+                    AWT provides classes such as Component, Container, Panel,
+                    Window, Frame and various user interface controls.
+                </p>
+            </div>
+
+            <div class="topic">
+                <h3>13. AWT User Interface Components</h3>
+                <ul>
+                    <li>Label – displays text.</li>
+                    <li>Button – performs an action when clicked.</li>
+                    <li>TextField – accepts single-line text.</li>
+                    <li>TextArea – accepts multiple lines of text.</li>
+                    <li>Checkbox – represents an on/off option.</li>
+                    <li>CheckboxGroup – groups checkboxes for radio-button-like selection.</li>
+                    <li>Choice – provides a drop-down list.</li>
+                    <li>List – displays a list of selectable items.</li>
+                    <li>Panel – groups components.</li>
+                    <li>Frame – creates a top-level window.</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>14. Fonts and Layout Managers</h3>
+                <p>
+                    Fonts control the appearance of text. Layout managers control
+                    the positioning and sizing of components in a container.
+                </p>
+                <ul>
+                    <li>FlowLayout</li>
+                    <li>BorderLayout</li>
+                    <li>GridLayout</li>
+                    <li>CardLayout</li>
+                    <li>GridBagLayout</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>15. Event Handling</h3>
+                <p>
+                    Event handling is the mechanism used to respond to user actions
+                    such as button clicks, mouse movement and keyboard input.
+                </p>
+                <ul>
+                    <li><strong>Event:</strong> An action that occurs in a component.</li>
+                    <li><strong>Event Source:</strong> The component that generates an event.</li>
+                    <li><strong>Event Listener:</strong> An object that receives and handles an event.</li>
+                    <li><strong>EDM:</strong> Event Delegation Model.</li>
+                </ul>
+            </div>
+
+            <div class="topic">
+                <h3>16. Mouse and Keyboard Events</h3>
+                <p>
+                    Mouse events can be handled using MouseListener and
+                    MouseMotionListener. Keyboard events can be handled using
+                    KeyListener.
+                </p>
+                <pre class="code-example"><code>import java.awt.*;
+import java.awt.event.*;
+
+class ButtonDemo extends Frame {
+    ButtonDemo() {
+        Button b = new Button("Click Me");
+        b.setBounds(100, 100, 100, 40);
+
+        b.addActionListener(e ->
+            System.out.println("Button Clicked")
+        );
+
+        add(b);
+        setSize(300, 250);
+        setLayout(null);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new ButtonDemo();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </details>
+
+    <section class="java-section">
+        <h2>End of Java Syllabus</h2>
+        <p>
+            These notes follow the four modules and topics listed in the
+            BCADSN23205 course syllabus. Use the module sections for revision
+            and practice the Java programs using a JDK.
+        </p>
+        <p><strong>Keep Learning. Keep Coding.</strong></p>
+        <p>— CodeWithAnkit</p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeWithAnkit. All Rights Reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+    function toggleModules(open) {
+        document.querySelectorAll('.module').forEach(module => {
+            module.open = open;
+        });
+    }
+</script>
+
+</body>
+</html>

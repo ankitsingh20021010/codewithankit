@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="DBMS Module 2 Study Notes - CodeWithAnkit">
+
+    <title>DBMS Module 2 | CodeWithAnkit</title>
+
+    <!-- Shared Website CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <style>
+        /* DBMS NOTES PAGE */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .dbms-page {
+            display: block !important;
+            width: 100%;
+            min-height: 65vh;
+            padding: 45px 20px 70px;
+            box-sizing: border-box;
+        }
+
+        .dbms-content {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .dbms-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .dbms-heading h1 {
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.3;
+            font-weight: 800;
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+
+        .dbms-heading p {
+            font-size: 16px;
+            color: #64748b;
+        }
+
+        .module-tabs {
+            position: sticky;
+            top: 70px;
+            z-index: 40;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        .module-tabs a {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: #475569;
+            transition: 0.3s ease;
+        }
+
+        .module-tabs a:hover {
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+
+        .module-tabs a.active {
+            color: #ffffff;
+            background: #2563eb;
+        }
+
+        .working-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 55px 25px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+            margin-top: 25px;
+        }
+
+        .working-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 30px;
+        }
+
+        .working-card h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .working-card p {
+            max-width: 550px;
+            margin: 0 auto;
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 24px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .dbms-page {
+                padding: 30px 15px 50px;
+            }
+
+            .module-tabs {
+                top: 65px;
+                gap: 5px;
+            }
+
+            .module-tabs a {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .working-card {
+                padding: 40px 18px;
+            }
+
+            .working-card h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+
+        <div class="container nav-container">
+
+            <a href="../../index.html" class="brand">
+                <img src="../../assets/images/logo.jpg" alt="CodeWithAnkit Logo">
+                <span>CodeWith<span class="brand-highlight">Ankit</span></span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="nav-menu">
+
+                <a href="../../index.html" class="nav-link">Home</a>
+
+                <a href="../../about.html" class="nav-link">About</a>
+
+                <a href="../../projects.html" class="nav-link">Projects</a>
+
+                <a href="../../contact.html" class="nav-link">Contact</a>
+
+                <a href="../index.html" class="nav-link">All Notes</a>
+
+                <a
+                    href="https://youtube.com/@codewithankitbbd-lko"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="nav-youtube"
+                >
+                    YouTube
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MODULE NAVIGATION -->
+    <nav class="module-tabs" aria-label="DBMS modules">
+
+        <a href="dbms.html">
+            Module 1
+        </a>
+
+        <a href="dbms2.html" class="active" aria-current="page">
+            Module 2
+        </a>
+
+        <a href="#module3">
+            Module 3
+        </a>
+
+        <a href="#module4">
+            Module 4
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN NOTES SECTION -->
+    <main class="dbms-page">
+
+        <div class="dbms-content">
+
+            <div class="dbms-heading">
+
+                <h1>Database Management System</h1>
+
+                <p>DBMS Study Notes — Module 2</p>
+
+            </div>
+
+
+            <!-- MODULE 2 CONTENT -->
+            <section class="working-card" id="module2">
+
+                <div class="working-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <h2>Module 2 — Coming Soon</h2>
+
+                <p>
+                    DBMS Module 2 study notes are being prepared.
+                    The notes will be available here soon.
+                    Keep learning with CodeWithAnkit.
+                </p>
+
+                <a href="dbms.html" class="back-button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    &nbsp; Previous Module
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="../../index.html" class="brand">
+                    <img src="../../assets/images/logo.jpg" alt="CodeWithAnkit Logo">
+                    <span>CodeWith<span class="brand-highlight">Ankit</span></span>
+                </a>
+
+                <p>
+                    Empowering students through technology and education.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="../../index.html">Home</a>
+                <a href="../../about.html">About</a>
+                <a href="../../projects.html">Projects</a>
+                <a href="../../contact.html">Contact</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Resources</h3>
+
+                <a href="../index.html">Study Notes</a>
+                <a href="dbms.html">DBMS Module 1</a>
+                <a href="dbms2.html">DBMS Module 2</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Connect</h3>
+
+                <a
+                    href="https://youtube.com/@codewithankitbbd-lko"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    YouTube
+                </a>
+
+                <a href="../../contact.html">Contact Me</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="current-year"></span> CodeWithAnkit.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SHARED WEBSITE JAVASCRIPT -->
+    <script src="../../js/script.js"></script>
+
+    <script>
+        const yearElement = document.getElementById("current-year");
+
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+    </script>
+
+</body>
+</html>

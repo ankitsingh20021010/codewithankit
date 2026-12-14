@@ -1,0 +1,1482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python Programming Module 1 notes covering Python introduction, keywords, identifiers, literals, expressions and operators.">
+    <meta name="author" content="Ankit Kumar">
+
+    <title>Python Module 1 | CodeWithAnkit</title>
+
+    <link rel="icon" href="../../assets/images/logo.jpg">
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* PYTHON NOTES PAGE */
+
+        .python-hero {
+            padding: 55px 0 40px;
+            background: linear-gradient(135deg, #eff6ff, #ffffff);
+        }
+
+        .python-hero-content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .python-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .python-hero h1 {
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .python-hero p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .module-bar {
+            position: sticky;
+            top: 76px;
+            z-index: 40;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .module-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            padding: 0;
+            margin: 0;
+        }
+
+        .module-tabs a {
+            display: inline-block;
+            padding: 16px 20px;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .module-tabs a:hover,
+        .module-tabs a.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .python-content {
+            padding: 40px 0 75px;
+            background: #f8fafc;
+        }
+
+        .notes-article {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .note-section {
+            background: #ffffff;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.025);
+        }
+
+        .note-section h2 {
+            font-size: 23px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 17px;
+        }
+
+        .note-section h3 {
+            font-size: 19px;
+            font-weight: 750;
+            color: #1e293b;
+            margin: 24px 0 12px;
+        }
+
+        .note-section h4 {
+            font-size: 16px;
+            font-weight: 750;
+            color: #1e293b;
+            margin: 20px 0 10px;
+        }
+
+        .note-section p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .note-section ul,
+        .note-section ol {
+            padding-left: 23px;
+            margin: 12px 0;
+            color: #475569;
+        }
+
+        .note-section li {
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 7px;
+        }
+
+        .highlight {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .green-text {
+            color: #059669;
+            font-weight: 700;
+        }
+
+        .red-text {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .yellow-highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .topic-box {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 1px solid #bfdbfe;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 18px;
+        }
+
+        .topic-box ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 25px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-box li {
+            color: #1d4ed8;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .code-output-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin: 16px 0;
+        }
+
+        .code-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .code-card-title {
+            padding: 10px 14px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        pre {
+            margin: 0;
+            padding: 17px;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre;
+            tab-size: 4;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, monospace;
+        }
+
+        .output-card pre {
+            background: #172033;
+            color: #86efac;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 16px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .notes-table {
+            width: 100%;
+            min-width: 540px;
+            border-collapse: collapse;
+            background: #ffffff;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .notes-table th {
+            background: #eff6ff;
+            color: #1e40af;
+            font-weight: 800;
+        }
+
+        .notes-table th,
+        .notes-table td {
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        .notes-table td {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .notes-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .notes-table code {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .note-columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .note-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin: 15px auto;
+        }
+
+        .note-callout {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
+            padding: 15px 18px;
+            margin: 18px 0;
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .page-bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .page-bottom-nav a {
+            display: inline-flex;
+            gap: 9px;
+            align-items: center;
+            background: #2563eb;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        @media(max-width: 768px) {
+            .module-bar {
+                top: 68px;
+            }
+
+            .module-tabs a {
+                padding: 14px 15px;
+                font-size: 13px;
+            }
+
+            .python-content {
+                padding: 25px 0 50px;
+            }
+
+            .note-section {
+                padding: 19px 15px;
+                margin-bottom: 16px;
+            }
+
+            .note-section h2 {
+                font-size: 20px;
+            }
+
+            .note-section h3 {
+                font-size: 17px;
+            }
+
+            .code-output-grid,
+            .note-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .page-bottom-nav {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+    <div class="container nav-container">
+
+        <a href="../../index.html" class="brand">
+            <img src="../../assets/images/logo.jpg" alt="CodeWithAnkit Logo">
+            <span>CodeWith<span class="brand-highlight">Ankit</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Open navigation menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu">
+            <a href="../../index.html" class="nav-link">Home</a>
+            <a href="../../about.html" class="nav-link">About</a>
+            <a href="../../projects.html" class="nav-link">Projects</a>
+            <a href="../index.html" class="nav-link active">Study Notes</a>
+            <a href="../../contact.html" class="nav-link">Contact</a>
+            <a href="https://youtube.com/@codewithankitbbd-lko"
+               target="_blank" rel="noopener noreferrer" class="nav-youtube">
+                <i class="fab fa-youtube"></i> YouTube
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- PAGE HERO -->
+<section class="python-hero">
+    <div class="container python-hero-content">
+
+        <span class="python-badge">
+            <i class="fab fa-python"></i> PROGRAMMING NOTES
+        </span>
+
+        <h1>Python Programming</h1>
+
+        <p>
+            Learn Python from the fundamentals. Explore module-wise
+            notes, examples, important concepts and programming topics.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- MODULE TABS -->
+<div class="module-bar">
+    <div class="container">
+        <nav class="module-tabs" aria-label="Python modules">
+            <a href="#" class="active">Module 1</a>
+            <a href="#">Module 2</a>
+            <a href="#module3">Module 3</a>
+            <a href="#module4">Module 4</a>
+        </nav>
+    </div>
+</div>
+
+
+<!-- NOTES CONTENT -->
+<main class="python-content">
+<div class="container notes-article">
+
+
+<!-- PYTHON INTRODUCTION -->
+<section class="note-section">
+
+    <h2>Python Introduction</h2>
+
+    <h3>What is Python exactly?</h3>
+
+    <p>
+        • Python is one of the easiest yet most useful
+        <span class="green-text">high-level</span>,
+        <span class="green-text">interpreted</span>
+        <span class="red-text">programming languages</span>
+        which is widely used in the software industry.
+    </p>
+
+    <h4>But what is a programming language?</h4>
+
+    <p>
+        A programming language is a
+        <span class="highlight">set of instructions and syntax</span>
+        used to create
+        <span class="highlight">software programs</span>.
+    </p>
+
+    <h3>Where did it come from?</h3>
+
+    <p>
+        • Python was developed by
+        <span class="highlight">Guido van Rossum</span> and first
+        released in 1991.
+    </p>
+
+    <p>
+        • Rossum was a fan of a comedy series from the late seventies.
+        The name <strong>"Python"</strong> was adopted from the same
+        series <em>"Monty Python's Flying Circus"</em>.
+    </p>
+
+</section>
+
+
+<!-- WHY PYTHON -->
+<section class="note-section">
+
+    <h2>Why Python?</h2>
+
+    <p>
+        There are multiple
+        <span class="yellow-highlight">Features of Python</span>
+        which make it easy and interesting.
+    </p>
+
+    <ul>
+        <li>
+            <span class="green-text">Readable:</span>
+            Uses words instead of complex symbols.
+        </li>
+
+        <li>
+            <span class="green-text">Easy to Learn:</span>
+            High-level programming language (user friendly).
+        </li>
+
+        <li>
+            <span class="green-text">Cross Platform:</span>
+            Can be used with various operating systems such as
+            Mac, Windows, Linux and Unix.
+        </li>
+
+        <li>
+            <span class="green-text">Open Source:</span>
+            FLOSS (Free/Libre Open Source Software) –
+            openly available, modifiable and co-developed.
+        </li>
+    </ul>
+
+    <h3>What Can You Do with Python?</h3>
+
+    <ul>
+        <li><span class="red-text">Web Development</span> (Django, Streamlit)</li>
+        <li><span class="red-text">Machine Learning</span> (Scikit-learn)</li>
+        <li><span class="red-text">Data Analysis</span> (NumPy, Pandas)</li>
+        <li><span class="red-text">Scripting</span></li>
+        <li><span class="red-text">Game Development</span> (Pygame)</li>
+        <li><span class="red-text">Desktop Applications</span> (Kivy, Tkinter)</li>
+        <li><span class="red-text">Deep Learning</span> (TensorFlow, Keras): Teaches computers to perform tasks by learning from examples.</li>
+        <li>
+            <span class="red-text">Selenium:</span>
+            Selenium is an open-source project for browser automation.
+            It provides tools and libraries for automating browser interactions
+            and functional tests.
+        </li>
+    </ul>
+
+    <h3>Who uses Python?</h3>
+
+    <ul>
+        <li><span class="red-text">Google</span> uses Python in parts of its backend systems.</li>
+        <li><span class="red-text">YouTube</span> uses Python in parts of its backend.</li>
+        <li><span class="red-text">Facebook</span> has used Python and PHP in its backend systems.</li>
+        <li><span class="red-text">Instagram</span> uses Python and the Django framework.</li>
+        <li><span class="red-text">Pinterest</span> uses Django, a web application framework based on Python.</li>
+        <li><span class="red-text">Dropbox</span> uses Python in its software and services.</li>
+    </ul>
+
+</section>
+
+
+<!-- INTERPRETER AND COMPILER -->
+<section class="note-section">
+
+    <h2>Interpreter vs Compiler</h2>
+
+    <p>
+        Okay... But what is the meaning of an interpreted language?
+    </p>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Interpreter</th>
+                    <th>Compiler</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Translates and executes a program statement by statement.</td>
+                    <td>Translates source code into another form, often machine code or intermediate code, before execution.</td>
+                </tr>
+                <tr>
+                    <td>Interpreters generally begin execution without a separate full-program compilation step.</td>
+                    <td>Compilation usually takes time before the compiled program can be executed.</td>
+                </tr>
+                <tr>
+                    <td>Traditional interpreter-based execution may not generate a separate object-code file.</td>
+                    <td>Traditional native compilers generate object code that may require linking.</td>
+                </tr>
+                <tr>
+                    <td>Examples often taught as interpreted languages: Python, JavaScript and Ruby.</td>
+                    <td>Examples often taught as compiled languages: C and C++.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note-callout">
+        <strong>Note:</strong> Modern language implementations can combine
+        compilation and interpretation. Java, for example, compiles source
+        code into bytecode and uses the JVM to execute it.
+    </div>
+
+</section>
+
+
+<!-- NEW TOPICS -->
+<section class="note-section">
+
+    <h2>Basic Python Topics</h2>
+
+    <p>In this module, we will study the following topics:</p>
+
+    <div class="topic-box">
+        <ul>
+            <li>• Keywords</li>
+            <li>• Identifiers</li>
+            <li>• Variables</li>
+            <li>• Literals</li>
+            <li>• Casting</li>
+            <li>• Operators</li>
+        </ul>
+    </div>
+
+</section>
+
+
+<!-- KEYWORDS -->
+<section class="note-section">
+
+    <h2>Python Reserved Keywords</h2>
+
+    <p>
+        Python keywords are reserved words that have special meanings
+        in the language. They cannot be used as ordinary variable names
+        or identifiers.
+    </p>
+
+    <h3>Python Reserved Keywords</h3>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Keyword</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>from</code></td><td>To import specific parts of a module.</td></tr>
+                <tr><td><code>global</code></td><td>To declare a global variable.</td></tr>
+                <tr><td><code>if</code></td><td>To make a conditional statement.</td></tr>
+                <tr><td><code>import</code></td><td>To import a module.</td></tr>
+                <tr><td><code>in</code></td><td>To check if a value is present in a sequence.</td></tr>
+                <tr><td><code>is</code></td><td>To test whether two variables refer to the same object.</td></tr>
+                <tr><td><code>lambda</code></td><td>To create an anonymous function.</td></tr>
+                <tr><td><code>None</code></td><td>Represents the absence of a value.</td></tr>
+                <tr><td><code>nonlocal</code></td><td>To declare a non-local variable.</td></tr>
+                <tr><td><code>not</code></td><td>A logical operator.</td></tr>
+                <tr><td><code>or</code></td><td>A logical operator.</td></tr>
+                <tr><td><code>pass</code></td><td>A null statement; does nothing.</td></tr>
+                <tr><td><code>raise</code></td><td>To raise an exception.</td></tr>
+                <tr><td><code>return</code></td><td>To exit a function and return a value.</td></tr>
+                <tr><td><code>True</code></td><td>Boolean value.</td></tr>
+                <tr><td><code>try</code></td><td>To make a try...except statement.</td></tr>
+                <tr><td><code>while</code></td><td>To create a while loop.</td></tr>
+                <tr><td><code>with</code></td><td>Used to simplify resource management and exception handling.</td></tr>
+                <tr><td><code>yield</code></td><td>To produce a value from a generator.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>More Keywords</h3>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Keyword</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>and</code></td><td>A logical operator.</td></tr>
+                <tr><td><code>as</code></td><td>To create an alias.</td></tr>
+                <tr><td><code>assert</code></td><td>For debugging and testing conditions.</td></tr>
+                <tr><td><code>break</code></td><td>To break out of a loop.</td></tr>
+                <tr><td><code>class</code></td><td>To define a class.</td></tr>
+                <tr><td><code>continue</code></td><td>To continue to the next loop iteration.</td></tr>
+                <tr><td><code>def</code></td><td>To define a function.</td></tr>
+                <tr><td><code>del</code></td><td>To delete a reference or item.</td></tr>
+                <tr><td><code>elif</code></td><td>Used like else if.</td></tr>
+                <tr><td><code>else</code></td><td>Used in conditional statements.</td></tr>
+                <tr><td><code>except</code></td><td>Used with exception handling.</td></tr>
+                <tr><td><code>False</code></td><td>Boolean value.</td></tr>
+                <tr><td><code>finally</code></td><td>Block that executes after try/except handling.</td></tr>
+                <tr><td><code>for</code></td><td>To create a for loop.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Python Reserved Words – Example</h3>
+
+    <p>
+        Python has a set of keywords that are reserved words.
+        They cannot be used as variable names, function names or
+        other ordinary identifiers.
+    </p>
+
+    <div class="code-output-grid">
+        <div class="code-card">
+            <div class="code-card-title">PYTHON CODE</div>
+            <pre><code>import keyword
+
+k = keyword.kwlist
+print(k)</code></pre>
+        </div>
+
+        <div class="code-card output-card">
+            <div class="code-card-title">OUTPUT</div>
+            <pre><code>[
+'False', 'None', 'True', 'and', 'as',
+'assert', 'async', 'await', 'break',
+'class', 'continue', 'def', 'del',
+'elif', 'else', 'except', 'finally',
+'for', 'from', 'global', 'if',
+'import', 'in', 'is', 'lambda',
+'nonlocal', 'not', 'or', 'pass',
+'raise', 'return', 'try', 'while',
+'with', 'yield'
+]</code></pre>
+        </div>
+    </div>
+
+    <p>
+        Use <code>len(k)</code> to get the total number of keywords.
+        The exact count depends on the Python version.
+    </p>
+
+</section>
+
+
+<!-- IDENTIFIERS -->
+<section class="note-section">
+
+    <h2>Identifiers</h2>
+
+    <p>
+        An Identifier is a <span class="red-text">user-defined name</span>
+        given to variables, functions, classes, objects, etc.
+    </p>
+
+    <h3>Rules of Identifiers</h3>
+
+    <ul>
+        <li><span class="red-text">Keywords cannot be used</span> as identifier names. If you try, it will throw a Syntax Error.</li>
+        <li>Python identifiers can contain lowercase letters (a-z), uppercase letters (A-Z), digits (0-9), and underscore (_).</li>
+        <li>Identifiers <span class="red-text">cannot begin</span> with a digit.</li>
+        <li>Python identifiers cannot contain only digits.</li>
+        <li>Python identifier names can start with an underscore.</li>
+        <li>There is no fixed length limit on identifier names, but short meaningful names are recommended.</li>
+        <li>Python identifier names are <span class="red-text">case-sensitive</span>.</li>
+    </ul>
+
+    <h3>Case Sensitive</h3>
+
+    <p>• Python is a <span class="highlight">case-sensitive language</span>.</p>
+
+    <p>
+        This means <code>Variable</code> and <code>variable</code>
+        are not the same.
+    </p>
+
+    <p class="red-text">• Remember this while naming identifiers:</p>
+
+    <p>
+        Always give identifiers a name that makes sense.
+    </p>
+
+    <p>For example:</p>
+
+    <ul>
+        <li><code>c = 10</code> is a valid name.</li>
+        <li><code>count = 10</code> makes more sense because it explains what the variable represents.</li>
+    </ul>
+
+    <img src="../../assets/caseS.png"
+         alt="Python case sensitivity example"
+         class="note-image">
+
+</section>
+
+
+<!-- LITERALS -->
+<section class="note-section">
+
+    <h2>Types of Literals</h2>
+
+    <p>
+        Literals are fixed values written directly in the source code.
+        Python supports different types of literals.
+    </p>
+
+    <h3>1. String Literals</h3>
+
+    <p>
+        A string literal can be created by writing text
+        (a group of characters) surrounded by single quotes,
+        double quotes or triple quotes.
+    </p>
+
+    <div class="code-output-grid">
+        <div class="code-card">
+            <div class="code-card-title">PYTHON CODE</div>
+            <pre><code># In single quote
+s = 'codewithankit'
+
+# In double quotes
+t = "codewithankit"
+
+# Multi-line string
+m = """code
+with
+ankit"""
+
+print(s)
+print(t)
+print(m)</code></pre>
+        </div>
+
+        <div class="code-card output-card">
+            <div class="code-card-title">OUTPUT</div>
+            <pre><code>codewithankit
+codewithankit
+code
+with
+ankit</code></pre>
+        </div>
+    </div>
+
+
+    <h3>2. Numeric Literals</h3>
+
+    <p>
+        Numeric literals include Integer, Float and Complex numbers.
+    </p>
+
+    <h4>• Integer</h4>
+
+    <p>
+        Integer literals are positive and negative whole numbers,
+        including zero. They do not contain a fractional part.
+        Python supports binary, decimal, octal and hexadecimal forms.
+    </p>
+
+    <div class="code-output-grid">
+        <div class="code-card">
+            <div class="code-card-title">PYTHON CODE</div>
+            <pre><code># Binary Literal
+a = 0b10100
+
+# Decimal Literal
+b = 50
+
+# Octal Literal
+c = 0o320
+
+# Hexadecimal Literal
+d = 0x12b
+
+print(a, b, c, d)</code></pre>
+        </div>
+
+        <div class="code-card output-card">
+            <div class="code-card-title">OUTPUT</div>
+            <pre><code>20 50 208 299</code></pre>
+        </div>
+    </div>
+
+    <h4>• Float</h4>
+
+    <p>
+        These are real numbers having both integer and fractional parts.
+    </p>
+
+    <div class="code-output-grid">
+        <div class="code-card">
+            <div class="code-card-title">PYTHON CODE</div>
+            <pre><code># Float Literal
+e = 24.8
+f = 45.0
+
+print(e, f)</code></pre>
+        </div>
+
+        <div class="code-card output-card">
+            <div class="code-card-title">OUTPUT</div>
+            <pre><code>24.8 45.0</code></pre>
+        </div>
+    </div>
+
+    <h4>• Complex</h4>
+
+    <p>
+        Complex numerals are in the form of <strong>a + bj</strong>,
+        where 'a' is the real part and 'b' is the imaginary part.
+    </p>
+
+    <div class="code-output-grid">
+        <div class="code-card">
+            <div class="code-card-title">PYTHON CODE</div>
+            <pre><code>z = 7 + 5j
+
+# Real part is 0 here
+k = 7j
+
+print(z, k)</code></pre>
+        </div>
+
+        <div class="code-card output-card">
+            <div class="code-card-title">OUTPUT</div>
+            <pre><code>(7+5j) 7j</code></pre>
+        </div>
+    </div>
+
+
+    <h3>3. Boolean Literals</h3>
+
+    <p>
+        • There are only two Boolean literals in Python:
+        <span class="red-text">True</span> and
+        <span class="red-text">False</span>.
+    </p>
+
+    <p>
+        • In numeric contexts, True represents 1 and False represents 0.
+    </p>
+
+
+    <h3>4. Special Literal</h3>
+
+    <p>
+        Python contains one special literal:
+        <strong>None</strong>. None represents the absence of a value.
+    </p>
+
+    <p>
+        If None is compared with another value using equality,
+        the result is generally False unless that value is also None.
+    </p>
+
+    <div class="code-output-grid">
+        <div class="code-card">
+            <div class="code-card-title">PYTHON CODE</div>
+            <pre><code>water_remain = None
+print(water_remain)</code></pre>
+        </div>
+
+        <div class="code-card output-card">
+            <div class="code-card-title">OUTPUT</div>
+            <pre><code>None</code></pre>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- STATEMENT AND EXPRESSION -->
+<section class="note-section">
+
+    <h2>Statement and Expression</h2>
+
+    <h3>1. Statement</h3>
+
+    <p>
+        A statement is an <span class="red-text">instruction</span>
+        that a Python interpreter can execute. In simple words,
+        a statement performs an action in a Python program.
+    </p>
+
+    <div class="code-output-grid">
+        <div class="code-card">
+            <div class="code-card-title">PYTHON CODE</div>
+            <pre><code>a = 2
+print(a)</code></pre>
+        </div>
+
+        <div class="code-card output-card">
+            <div class="code-card-title">OUTPUT</div>
+            <pre><code>2</code></pre>
+        </div>
+    </div>
+
+    <h3>2. Expression</h3>
+
+    <p>
+        An expression is a combination of
+        <span class="highlight">operators</span> and
+        <span class="highlight">operands</span> that is evaluated
+        to produce a value.
+    </p>
+
+    <div class="code-output-grid">
+        <div class="code-card">
+            <div class="code-card-title">PYTHON CODE</div>
+            <pre><code>b = 2 + 4
+print(b)</code></pre>
+        </div>
+
+        <div class="code-card output-card">
+            <div class="code-card-title">OUTPUT</div>
+            <pre><code>6</code></pre>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- OPERATORS INTRODUCTION -->
+<section class="note-section">
+
+    <h2>Operators</h2>
+
+    <p>
+        Operators in Python are
+        <span class="red-text">special symbols</span>
+        that carry out arithmetic or logical operations.
+        The value on which an operator operates is called an operand.
+    </p>
+
+    <div class="topic-box">
+        <div class="note-columns">
+            <div>
+                <h4>Operand</h4>
+                <p><strong>3</strong></p>
+            </div>
+            <div>
+                <h4>Operator</h4>
+                <p><strong>+</strong></p>
+            </div>
+            <div>
+                <h4>Operand</h4>
+                <p><strong>2</strong></p>
+            </div>
+            <div>
+                <h4>Result</h4>
+                <p><strong>5</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <h3>Types of Python Operators</h3>
+
+    <ul>
+        <li>Assignment Operators</li>
+        <li>Arithmetic Operators</li>
+        <li>Comparison Operators</li>
+        <li>Logical Operators</li>
+        <li>Identity Operators</li>
+        <li>Membership Operators</li>
+        <li>Bitwise Operators</li>
+    </ul>
+
+</section>
+
+
+<!-- ARITHMETIC OPERATORS -->
+<section class="note-section">
+
+    <h2>1. Arithmetic Operators</h2>
+
+    <p>
+        Python Arithmetic operators are used to perform basic
+        <span class="red-text">mathematical operations</span>
+        like addition, subtraction, multiplication and division.
+    </p>
+
+    <div class="code-card">
+        <div class="code-card-title">PYTHON CODE</div>
+        <pre><code>a, b = 9, 4
+
+add = a + b
+sub = a - b
+mul = a * b
+mod = a % b
+p = a ** b
+
+print(add)
+print(sub)
+print(mul)
+print(mod)
+print(p)</code></pre>
+    </div>
+
+    <h3>Arithmetic Operators Table</h3>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Operator</th>
+                    <th>Operation</th>
+                    <th>Example</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>+</td><td>Addition</td><td>a + b</td><td>Adds a and b.</td></tr>
+                <tr><td>-</td><td>Subtraction</td><td>a - b</td><td>Subtracts b from a.</td></tr>
+                <tr><td>*</td><td>Multiplication</td><td>a * b</td><td>Multiplies a and b.</td></tr>
+                <tr><td>/</td><td>Division</td><td>a / b</td><td>Divides a by b.</td></tr>
+                <tr><td>%</td><td>Modulus</td><td>a % b</td><td>Gives the remainder.</td></tr>
+                <tr><td>**</td><td>Exponentiation</td><td>3 ** 2 = 9</td><td>Raises a number to a power.</td></tr>
+                <tr><td>//</td><td>Floor Division</td><td>15 // 2 = 7</td><td>Returns the quotient rounded down.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Output:</h4>
+    <div class="code-card output-card">
+        <pre><code>13
+5
+36
+1
+6561</code></pre>
+    </div>
+
+</section>
+
+
+<!-- ASSIGNMENT OPERATORS -->
+<section class="note-section">
+
+    <h2>2. Assignment Operators</h2>
+
+    <p>
+        These are operators used for
+        <span class="red-text">assigning values</span>
+        to a variable. The value or expression is generally on the
+        right side and the variable is on the left side.
+    </p>
+
+    <div class="code-card">
+        <div class="code-card-title">PYTHON CODE</div>
+        <pre><code>a = 10
+b = a
+print(b)
+
+b += a
+print(b)
+
+b -= a
+print(b)
+
+b *= a
+print(b)
+
+b <<= a
+print(b)</code></pre>
+    </div>
+
+    <h3>Assignment Operators Table</h3>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Operator</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>=</td><td>Assigns right-side value to the left variable.</td><td>number = 10</td></tr>
+                <tr><td>+=</td><td>Adds and assigns the result.</td><td>number += 20</td></tr>
+                <tr><td>-=</td><td>Subtracts and assigns the result.</td><td>number -= 5</td></tr>
+                <tr><td>*=</td><td>Multiplies and assigns the result.</td><td>number *= 5</td></tr>
+                <tr><td>/=</td><td>Divides and assigns the result.</td><td>number /= 2</td></tr>
+                <tr><td>%=</td><td>Calculates modulus and assigns the result.</td><td>number %= 3</td></tr>
+                <tr><td>**=</td><td>Calculates exponentiation and assigns the result.</td><td>number **= 2</td></tr>
+                <tr><td>//=</td><td>Calculates floor division and assigns the result.</td><td>number //= 3</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Output:</h4>
+    <div class="code-card output-card">
+        <pre><code>10
+20
+10
+100
+102400</code></pre>
+    </div>
+
+</section>
+
+
+<!-- COMPARISON OPERATORS -->
+<section class="note-section">
+
+    <h2>3. Comparison Operators</h2>
+
+    <p>
+        In Python, comparison operators compare two values
+        and return a Boolean result: True or False.
+    </p>
+
+    <div class="code-card">
+        <div class="code-card-title">PYTHON CODE</div>
+        <pre><code>a = 13
+b = 33
+
+print(a > b)
+print(a < b)
+print(a == b)
+print(a != b)
+print(a >= b)
+print(a <= b)</code></pre>
+    </div>
+
+    <h3>Comparison Operators Table</h3>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Operator</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>==</td><td>True if both operands have equal values.</td><td>a == b</td></tr>
+                <tr><td>!=</td><td>True if both operands have different values.</td><td>a != b</td></tr>
+                <tr><td>&gt;</td><td>True if left operand is greater than right operand.</td><td>a &gt; b</td></tr>
+                <tr><td>&lt;</td><td>True if left operand is less than right operand.</td><td>a &lt; b</td></tr>
+                <tr><td>&gt;=</td><td>True if left operand is greater than or equal to right operand.</td><td>a &gt;= b</td></tr>
+                <tr><td>&lt;=</td><td>True if left operand is less than or equal to right operand.</td><td>a &lt;= b</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Output:</h4>
+    <div class="code-card output-card">
+        <pre><code>False
+True
+False
+True
+False
+True</code></pre>
+    </div>
+
+</section>
+
+
+<!-- LOGICAL OPERATORS -->
+<section class="note-section">
+
+    <h2>4. Logical Operators</h2>
+
+    <p>
+        Python logical operators are used to combine
+        <span class="red-text">conditional statements</span>,
+        allowing operations based on multiple conditions.
+    </p>
+
+    <div class="code-card">
+        <div class="code-card-title">PYTHON CODE</div>
+        <pre><code>a = True
+b = False
+
+print(a and b)
+print(a or b)
+print(not a)</code></pre>
+    </div>
+
+    <h3>Logical Operators Table</h3>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Operator</th>
+                    <th>Description</th>
+                    <th>Syntax</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>and</td><td>True if both operands are true.</td><td>x and y</td></tr>
+                <tr><td>or</td><td>True if either operand is true.</td><td>x or y</td></tr>
+                <tr><td>not</td><td>Reverses the Boolean result.</td><td>not x</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Output:</h4>
+    <div class="code-card output-card">
+        <pre><code>False
+True
+False</code></pre>
+    </div>
+
+</section>
+
+
+<!-- BITWISE OPERATORS -->
+<section class="note-section">
+
+    <h2>5. Bitwise Operators</h2>
+
+    <p>
+        Bitwise operators are used to perform bit-level operations
+        on integers.
+    </p>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Operator</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>&amp;</td><td>Bitwise AND: Sets each bit to 1 if both bits are 1.</td><td>5 &amp; 3 = 1</td></tr>
+                <tr><td>|</td><td>Bitwise OR: Sets each bit to 1 if at least one bit is 1.</td><td>5 | 3 = 7</td></tr>
+                <tr><td>^</td><td>Bitwise XOR: Sets each bit to 1 if only one bit is 1.</td><td>5 ^ 3 = 6</td></tr>
+                <tr><td>~</td><td>Bitwise NOT: Inverts the bits.</td><td>~5 = -6</td></tr>
+                <tr><td>&lt;&lt;</td><td>Left Shift: Shifts bits to the left.</td><td>5 &lt;&lt; 1 = 10</td></tr>
+                <tr><td>&gt;&gt;</td><td>Right Shift: Shifts bits to the right.</td><td>5 &gt;&gt; 1 = 2</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-card">
+        <div class="code-card-title">EXAMPLE CODE</div>
+        <pre><code>a = 5  # 0b0101
+b = 3  # 0b0011
+
+print(a & b)   # Output: 1
+print(a | b)   # Output: 7
+print(a ^ b)   # Output: 6
+print(~a)      # Output: -6
+print(a << 1)  # Output: 10
+print(a >> 1)  # Output: 2</code></pre>
+    </div>
+
+</section>
+
+
+<!-- IDENTITY OPERATORS -->
+<section class="note-section">
+
+    <h2>6. Identity Operators</h2>
+
+    <p>
+        Identity operators are used to compare the memory identity
+        of two objects.
+    </p>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Operator</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>is</td><td>Returns True if both variables refer to the same object.</td><td>a is b</td></tr>
+                <tr><td>is not</td><td>Returns True if both variables do not refer to the same object.</td><td>a is not b</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-card">
+        <div class="code-card-title">EXAMPLE CODE</div>
+        <pre><code>a = [1, 2, 3]
+b = a
+c = [1, 2, 3]
+
+print(a is b)      # True
+print(a is c)      # False
+print(a is not c)  # True</code></pre>
+    </div>
+
+</section>
+
+
+<!-- MEMBERSHIP OPERATORS -->
+<section class="note-section">
+
+    <h2>7. Membership Operators</h2>
+
+    <p>
+        Membership operators test whether a value or variable is
+        found in a sequence such as a string, list, tuple or set.
+    </p>
+
+    <div class="table-wrap">
+        <table class="notes-table">
+            <thead>
+                <tr>
+                    <th>Operator</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>in</td><td>Returns True if a value is found in the sequence.</td><td>5 in values</td></tr>
+                <tr><td>not in</td><td>Returns True if a value is not found in the sequence.</td><td>5 not in values</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-card">
+        <div class="code-card-title">EXAMPLE CODE</div>
+        <pre><code>values = [1, 2, 3, 4, 5]
+
+print(3 in values)       # True
+print(6 not in values)   # True</code></pre>
+    </div>
+
+</section>
+
+
+<!-- BOTTOM NAVIGATION -->
+<div class="page-bottom-nav">
+
+    <a href="../index.html">
+        <i class="fas fa-arrow-left"></i> All Study Notes
+    </a>
+
+    <a href="#">
+        Next Module <i class="fas fa-arrow-right"></i>
+    </a>
+
+</div>
+
+</div>
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container footer-container">
+
+        <div class="footer-brand">
+            <a href="../../index.html" class="brand">
+                <img src="../../assets/images/logo.jpg" alt="CodeWithAnkit Logo">
+                <span>CodeWith<span class="brand-highlight">Ankit</span></span>
+            </a>
+
+            <p>Empowering students through technology and education.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="../../index.html">Home</a>
+            <a href="../../about.html">About</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../contact.html">Contact</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Resources</h3>
+            <a href="../index.html">Study Notes</a>
+            <a href="../../youtube.html">YouTube PDFs</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Connect</h3>
+            <a href="https://github.com/ankitsingh20021010" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://youtube.com/@codewithankitbbd-lko" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="mailto:ankitsingh20021010@gmail.com">Email</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© <span id="current-year"></span> CodeWithAnkit. All rights reserved.</p>
+    </div>
+
+</footer>
+
+
+<script>
+    document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+</script>
+
+<script src="../../js/script.js"></script>
+
+</body>
+</html>
